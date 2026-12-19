@@ -4,11 +4,17 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="theme-color" content="#0b0f16" />
-<title>HEX-AI RADIO Browser</title>
-<meta name="description" content="HEX AI-RADIO — 50k+ internet radio stations, free keyless AI, r.jina.ai proxy, FFmpeg libav* stack, 33 themes + custom palette, Radio Browser data API (4 contracts), HEX-RADIO live URL sync." />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+<meta name="apple-mobile-web-app-title" content="HEX - AI RADIO" />
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='112' fill='%230b0f16'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-size='280'>📻</text></svg>" />
+<link id="pwa-manifest" rel="manifest" />
+<title>HEX - AI RADIO Browser</title>
+<meta name="description" content="HEX - AI RADIO — 50k+ internet radio stations, lag-free crystal-clear HD audio, free keyless AI, r.jina.ai proxy, FFmpeg libav* stack, 72 themes + custom palette, Radio Browser data API (4 contracts), HEX-RADIO live URL sync." />
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📻</text></svg>" />
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4GP2WVJ"></script>
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-K4GP2WVJ"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments);}
@@ -28,7 +34,6 @@
     --ease:cubic-bezier(.2,.8,.3,1);
   }
   *{box-sizing:border-box}
-  /* BUGFIX: enforce [hidden] regardless of display rules on same element */
   [hidden]{display:none!important}
   html,body{height:100%}
   html{transition:background .3s var(--ease)}
@@ -41,7 +46,7 @@
     color:var(--txt);
     font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;
     -webkit-font-smoothing:antialiased;
-    padding-bottom:calc(96px + env(safe-area-inset-bottom));
+    padding-bottom:calc(126px + env(safe-area-inset-bottom));
     transition:background .3s var(--ease), color .3s var(--ease);
   }
   a{color:var(--acc)}
@@ -74,6 +79,7 @@
   .btn.primary{background:linear-gradient(135deg,var(--acc),color-mix(in srgb, var(--acc) 70%, #000));color: color-mix(in srgb, var(--b1) 95%, #000);border-color:transparent}
   .btn.primary:hover{filter:brightness(1.08);box-shadow:0 0 20px color-mix(in srgb, var(--acc) 40%, transparent)}
   .btn.icon-btn{padding:0;width:44px}
+  .btn.sm{height:34px;padding:0 12px;font-size:12.5px}
   .btn i{font-size:16px}
 
   nav.tabs{max-width:1240px;margin:10px auto 0;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
@@ -82,6 +88,35 @@
   .tab:hover{color:var(--txt);background:color-mix(in srgb, var(--bc) 6%, transparent)}
   .tab[aria-selected="true"]{color: color-mix(in srgb, var(--b1) 95%, #000);background:var(--acc);border-color:var(--acc)}
   .tab i{margin-right:5px}
+
+  #offline-banner{
+    position:sticky;top:0;z-index:45;
+    display:flex;align-items:center;justify-content:center;gap:10px;
+    padding:9px 16px;font-size:13px;font-weight:600;
+    background:color-mix(in srgb, var(--er) 18%, var(--bg2));
+    color:var(--txt);
+    border-bottom:1px solid color-mix(in srgb, var(--er) 45%, transparent);
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    animation:slideDown .22s var(--ease);
+  }
+  #offline-banner i{color:var(--er)}
+
+  #pwa-banner{
+    max-width:1240px;margin:12px auto 0;padding:12px 16px;
+    display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+    border-radius:var(--r);
+    background:linear-gradient(135deg,color-mix(in srgb, var(--acc) 16%, var(--card)),color-mix(in srgb, var(--acc2) 14%, var(--card)));
+    border:1px solid color-mix(in srgb, var(--acc) 40%, var(--line));
+    box-shadow:var(--shadow);
+    animation:slideDown .22s var(--ease);
+  }
+  #pwa-banner .pwa-copy{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+  #pwa-banner .pwa-copy i{font-size:20px;color:var(--acc);flex:none}
+  #pwa-banner .pwa-copy strong{display:block;font-size:13.5px}
+  #pwa-banner .pwa-copy span{display:block;font-size:12px;color:var(--dim)}
+  #pwa-banner .pwa-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+
+  @keyframes slideDown{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
 
   main{max-width:1240px;margin:0 auto;padding:16px}
   details.filters{margin-bottom:14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);overflow:hidden}
@@ -153,7 +188,6 @@
   @keyframes sk{to{background-position:-120% 0}}
   .more{display:flex;justify-content:center;margin:20px 0 4px;gap:10px;flex-wrap:wrap}
 
-  /* ===== LOAD MORE PROGRESS CIRCLE ===== */
   .more .btn .btn-spinner{
     display:none;
     width:16px;height:16px;flex:none;border-radius:50%;
@@ -185,7 +219,6 @@
   .more-loader-text{letter-spacing:.2px}
   .more-loader-text b{color:var(--acc);font-weight:700}
 
-  /* ===== DATA PANEL ===== */
   #data-panel{padding-bottom:8px}
   .data-hero{margin-bottom:14px}
   .data-hero h2{margin:0 0 6px;font-size:18px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
@@ -235,6 +268,42 @@
 
   #player{position:fixed;left:0;right:0;bottom:0;z-index:50;background:color-mix(in srgb, var(--bg) 92%, transparent);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);padding:10px 16px calc(10px + env(safe-area-inset-bottom));transform:translateY(110%);transition:transform .3s var(--ease)}
   #player.show{transform:none}
+
+  #viz-canvas{
+    display:block;
+    width:100%;
+    max-width:1240px;
+    height:34px;
+    margin:0 auto 8px;
+    border-radius:8px;
+    background:color-mix(in srgb, var(--bg2) 65%, transparent);
+    border:1px solid color-mix(in srgb, var(--line) 70%, transparent);
+    cursor:pointer;
+    transition:border-color .15s var(--ease);
+  }
+  #viz-canvas:hover{
+    border-color:color-mix(in srgb, var(--acc) 45%, var(--line));
+  }
+
+  #sleep-pill{
+    position:fixed;
+    right:16px;
+    bottom:calc(126px + env(safe-area-inset-bottom));
+    z-index:60;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:7px 13px;border-radius:999px;
+    font-size:12.5px;font-weight:700;
+    background:color-mix(in srgb, var(--card2) 92%, transparent);
+    color:var(--acc);
+    border:1px solid color-mix(in srgb, var(--acc) 40%, var(--line));
+    backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    box-shadow:var(--shadow);
+    cursor:pointer;
+    transition:transform .15s var(--ease), border-color .15s;
+  }
+  #sleep-pill:hover{transform:translateY(-1px);border-color:var(--er);color:var(--er)}
+  #sleep-pill i{font-size:12px}
+
   .player-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:12px}
   .p-art{position:relative;width:46px;height:46px;border-radius:10px;overflow:hidden;flex:none;background:linear-gradient(135deg,var(--card2),color-mix(in srgb, var(--card2) 70%, #000));display:grid;place-items:center;cursor:pointer}
   .p-art img{width:100%;height:100%;object-fit:cover}
@@ -258,20 +327,67 @@
   .eq i:nth-child(4){animation-delay:.45s}
   @keyframes eq{0%,100%{height:4px}50%{height:14px}}
 
-  /* ===== THEME PANEL ===== */
   #theme-panel{position:fixed;top:66px;right:16px;z-index:200;background:color-mix(in srgb, var(--bg) 96%, transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow-lg);width:min(480px,calc(100vw - 32px));max-height:calc(100vh - 90px);display:flex;flex-direction:column;overflow:hidden;transform-origin:top right;transition:opacity .2s,transform .2s var(--ease)}
   #theme-panel:not([hidden]){opacity:1;transform:scale(1)}
   .theme-panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:700;font-size:14px;flex:none}
   .theme-panel-head>span i{margin-right:8px;color:var(--acc)}
   .theme-panel-head button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:var(--dim);transition:.15s}
   .theme-panel-head button:hover{background:color-mix(in srgb, var(--bc) 10%, transparent);color:var(--txt)}
-  .theme-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px;padding:12px;overflow-y:auto;scrollbar-width:thin;flex:0 1 auto;min-height:0}
-  .theme-card{cursor:pointer;border:2px solid transparent;border-radius:10px;overflow:hidden;background:var(--card);transition:.15s var(--ease);padding:0;display:flex;flex-direction:column;align-items:stretch;text-align:left}
-  .theme-card:hover{border-color:color-mix(in srgb, var(--acc) 40%, transparent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
+  .theme-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fill,minmax(115px,1fr));
+    grid-auto-rows:max-content;
+    align-content:start;
+    gap:8px;
+    padding:12px;
+    overflow-y:auto;
+    -webkit-overflow-scrolling:touch;
+    scrollbar-width:thin;
+    flex:1 1 auto;
+    min-height:0;
+  }
+  .theme-card{
+    cursor:pointer;
+    border:2px solid var(--line);
+    border-radius:10px;
+    overflow:hidden;
+    background:var(--card);
+    transition:.15s var(--ease);
+    padding:0;
+    display:flex;
+    flex-direction:column;
+    align-items:stretch;
+    text-align:left;
+    min-height:58px;
+  }
+  .theme-card:hover{border-color:color-mix(in srgb, var(--acc) 45%, transparent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.15)}
   .theme-card.active{border-color:var(--acc);box-shadow:0 0 0 2px color-mix(in srgb, var(--acc) 30%, transparent)}
-  .swatch-strip{display:flex;height:22px}
-  .swatch-strip span{flex:1;display:block}
-  .theme-label{padding:7px 8px;font-size:11px;font-weight:700;text-transform:capitalize;display:flex;align-items:center;justify-content:space-between;gap:4px;color:var(--txt)}
+  .swatch-strip{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    width:100%;
+    height:26px;
+    min-height:26px;
+    flex:0 0 26px;
+    border-bottom:1px solid color-mix(in srgb, var(--bc) 10%, transparent);
+  }
+  .swatch-strip span{
+    display:block;
+    width:100%;
+    height:26px;
+  }
+  .theme-label{
+    padding:7px 8px;
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:capitalize;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:4px;
+    color:var(--txt);
+    flex:0 0 auto;
+  }
   .theme-card.active .theme-label::after{content:"\f00c";font-family:"Font Awesome 6 Free";font-weight:900;color:var(--acc);font-size:10px}
 
   .theme-custom-section{border-top:1px solid var(--line);flex:0 0 auto;background:color-mix(in srgb, var(--bg2) 60%, transparent)}
@@ -297,7 +413,6 @@
   .dark-toggle:has(input:checked){color:var(--acc2)}
   .dark-toggle:has(input:checked) i::before{content:"\f186"}
 
-  /* ===== MODAL ===== */
   .modal{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);backdrop-filter:blur(6px);padding:16px}
   .modal-box{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;max-width:720px;width:100%;box-shadow:var(--shadow-lg);max-height:92vh;overflow-y:auto}
   .modal-box h3{margin:0 0 6px;font-size:17px;display:flex;align-items:center;gap:8px}
@@ -333,7 +448,7 @@
   .modal-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
   .modal-actions .right{display:flex;gap:8px;flex-wrap:wrap}
 
-  #toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:300;max-width:90vw;text-align:center}
+  #toast{position:fixed;left:50%;bottom:calc(126px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--card2);border:1px solid var(--line);color:var(--txt);padding:11px 18px;border-radius:999px;font-size:13.5px;font-weight:500;box-shadow:var(--shadow-lg);opacity:0;pointer-events:none;transition:.25s var(--ease);z-index:300;max-width:90vw;text-align:center}
   #toast.show{opacity:1;transform:translate(-50%,0)}
   footer{max-width:1240px;margin:30px auto 0;padding:18px 16px;color:var(--dim);font-size:12px;text-align:center;line-height:1.7}
   footer a{transition:.15s}
@@ -353,6 +468,7 @@
     #theme-panel{left:8px;right:8px;width:auto;top:64px}
     .theme-grid{grid-template-columns:repeat(3,1fr)}
     .theme-custom-grid{grid-template-columns:repeat(2,1fr)}
+    #viz-canvas{height:26px;margin-bottom:6px}
   }
   @media(max-width:420px){
     .theme-grid{grid-template-columns:repeat(2,1fr)}
@@ -366,12 +482,15 @@
   <div class="bar">
     <div class="brand">
       <i class="fa-solid fa-tower-broadcast hex-logo"></i>
-      <span>HEX- AI RADIO<small>50k+ · free AI · jina · data API · ffmpeg</small></span>
+      <span>HEX - AI RADIO<small>50k+ · HD audio · free AI · jina · data API · ffmpeg</small></span>
     </div>
     <label class="search">
       <i class="fa-solid fa-magnifying-glass"></i>
       <input id="q" type="search" placeholder="Search stations, e.g. “BBC”, “jazz”, “Radio Mirchi”…" autocomplete="off" spellcheck="false" aria-label="Search stations" />
     </label>
+    <button class="btn icon-btn" id="header-install" title="Install HEX - AI RADIO app" aria-label="Install app">
+      <i class="fa-solid fa-download"></i>
+    </button>
     <button class="btn icon-btn" id="theme-btn" aria-label="Change theme" title="Change theme">
       <i class="fa-solid fa-palette"></i>
     </button>
@@ -391,7 +510,25 @@
   </nav>
 </header>
 
-<!-- THEME PANEL -->
+<div id="offline-banner" role="status" aria-live="assertive" hidden>
+  <i class="fa-solid fa-wifi"></i>
+  <span>You're offline — browsing cached stations &amp; favorites. Waiting to reconnect…</span>
+</div>
+
+<div id="pwa-banner" role="region" aria-label="Install PWA notification" hidden>
+  <div class="pwa-copy">
+    <i class="fa-solid fa-mobile-screen-button"></i>
+    <div>
+      <strong id="pwa-title">Install HEX - AI RADIO</strong>
+      <span id="pwa-desc">Add to your home screen for offline favorites, background controls &amp; faster launch.</span>
+    </div>
+  </div>
+  <div class="pwa-actions">
+    <button class="btn primary sm" id="pwa-install-btn"><i class="fa-solid fa-download"></i> Install</button>
+    <button class="btn sm" id="pwa-dismiss-btn" aria-label="Dismiss install notification">Later</button>
+  </div>
+</div>
+
 <div id="theme-panel" hidden role="dialog" aria-label="Theme picker">
   <div class="theme-panel-head">
     <span><i class="fa-solid fa-palette"></i>Choose theme</span>
@@ -429,7 +566,6 @@
     <div class="ai-progress" id="ai-progress"><div class="ai-progress-inner" id="ai-progress-inner"></div></div>
   </div>
 
-  <!-- DATA PANEL -->
   <div id="data-panel" hidden>
     <div class="data-hero">
       <h2><i class="fa-solid fa-database" style="color:var(--acc)"></i> Radio Browser API</h2>
@@ -444,7 +580,7 @@
   </div>
 
   <details class="filters" id="filters">
-    <summary><i class="fa-solid fa-sliders" style="margin-right:2px"></i> Filters · country · genre · language · codec · bitrate · proxy · HEX-RADIO live sync</summary>
+    <summary><i class="fa-solid fa-sliders" style="margin-right:2px"></i> Filters · country · genre · language · codec · bitrate · proxy · HEX - AI RADIO live sync</summary>
     <div class="filters-grid">
       <div class="field"><label for="f-country">Country</label><select id="f-country"><option value="">Any country</option></select></div>
       <div class="field"><label for="f-tag">Genre / tag</label><select id="f-tag"><option value="">Any genre</option></select></div>
@@ -455,7 +591,7 @@
     </div>
     <div class="filters-actions">
       <button class="btn" id="load-all" title="Load every station (~50,000) and cache locally"><i class="fa-solid fa-cloud-arrow-down"></i> Load all ~50k stations</button>
-      <button class="btn" id="sync-hexradio" title="Fetch live URLs from hexsleuth.github.io/HEX-RADIO + radio-browser"><i class="fa-solid fa-arrows-rotate"></i> Sync HEX-RADIO live URLs</button>
+      <button class="btn" id="sync-hexradio" title="Fetch live URLs from hexsleuth.github.io/HEX-RADIO + radio-browser"><i class="fa-solid fa-arrows-rotate"></i> Sync HEX - AI RADIO live URLs</button>
       <button class="btn" id="clear-cache" title="Clear IndexedDB station cache"><i class="fa-solid fa-trash-can"></i> Clear local cache</button>
       <label class="jina-toggle" id="jina-toggle-wrap" title="Route all API calls through r.jina.ai">
         <input type="checkbox" id="force-jina" />
@@ -472,7 +608,6 @@
 
   <div id="grid"></div>
 
-  <!-- LOAD MORE -->
   <div class="more" id="more-wrap" hidden>
     <button class="btn" id="more">
       <span class="btn-spinner" aria-hidden="true"></span>
@@ -487,8 +622,8 @@
 </main>
 
 <footer>
-  <strong>HEX-AI RADIO Browser</strong> ·
-  <a href="https://hexsleuth.github.io/HEX-RADIO/" target="_blank" rel="noopener">HEX-RADIO</a> ·
+  <strong>HEX - AI RADIO Browser</strong> ·
+  <a href="https://hexsleuth.github.io/HEX-AI-RADIO-Browser/" target="_blank" rel="noopener">HEX - AI RADIO</a> ·
   <strong>Data API</strong>: <a href="https://all.api.radio-browser.info" target="_blank" rel="noopener">all.api.radio-browser.info</a> ·
   <strong>AI</strong>: <a href="https://pollinations.ai/" target="_blank" rel="noopener">Pollinations.ai</a> ·
   <strong>Proxy</strong>: <a href="https://r.jina.ai/" target="_blank" rel="noopener">r.jina.ai</a> ·
@@ -496,6 +631,7 @@
 </footer>
 
 <div id="player" role="region" aria-label="Player">
+  <canvas id="viz-canvas" title="Click to switch visualizer mode (Bars · Mirror · Wave)" aria-label="Audio visualizer — click to switch mode"></canvas>
   <div class="player-inner">
     <div class="p-art" id="p-art" title="Click for AI cover art"></div>
     <div class="p-info">
@@ -573,56 +709,247 @@
 </div>
 
 <div id="toast" role="status" aria-live="polite"></div>
-<audio id="audio" preload="none"></audio>
+<audio id="audio" preload="none" playsinline></audio>
 <noscript><p style="padding:24px;text-align:center">This app needs JavaScript enabled.</p></noscript>
 
 <script>
 (() => {
 "use strict";
 
-/* ==================================================================
-   THEME SYSTEM — 33 named themes + custom color palette + dark mode
-   ================================================================== */
-const THEMES = {
+/* =====================================================================
+   THEMES (72 themes + custom palette)
+   ===================================================================== */
+var THEME_SWATCHES = {
+  hex:           ['#38e0b0', '#2bbf96', '#7c6cff', '#141b2a'],
+  corporate:     ['#4b6bfb', '#7b92b2', '#67cba0', '#181a2a'],
+  cupcake:       ['#65c3c8', '#ef9fbc', '#eeaf3a', '#291334'],
+  bumblebee:     ['#e0a82e', '#f9d72f', '#181830', '#181830'],
+  emerald:       ['#66cc8a', '#377cfb', '#ea5234', '#333c4d'],
+  synthwave:     ['#e779c1', '#58c7f3', '#f3cc30', '#20134e'],
+  retro:         ['#ef9995', '#a4cbb4', '#ebdc99', '#7d7259'],
+  cyberpunk:     ['#ff7598', '#75d1f0', '#c07eec', '#423f00'],
+  valentine:     ['#e96d7b', '#a991f7', '#88dbdd', '#af4670'],
+  halloween:     ['#f28c18', '#6d3a9c', '#51a800', '#1b1d1d'],
+  garden:        ['#5c7f67', '#ecf4e7', '#fae5e5', '#5d5656'],
+  forest:        ['#1eb854', '#1fd65f', '#d99330', '#110e0e'],
+  aqua:          ['#09ecf3', '#966fb3', '#ffe999', '#3b8ea5'],
+  lofi:          ['#808080', '#4d4d4d', '#1a1a1a', '#000000'],
+  pastel:        ['#d1c1d7', '#f6cbd1', '#b4e9d6', '#70acc7'],
+  fantasy:       ['#6e0b75', '#007ebd', '#f8860d', '#1f2937'],
+  wireframe:     ['#b8b8b8', '#b8b8b8', '#b8b8b8', '#ebebeb'],
+  black:         ['#333333', '#333333', '#333333', '#141414'],
+  luxury:        ['#ffffff', '#152747', '#513448', '#331800'],
+  dracula:       ['#ff79c6', '#bd93f9', '#ffb86c', '#414558'],
+  cmyk:          ['#45aeee', '#e8488a', '#fff232', '#1a1a1a'],
+  autumn:        ['#8c0327', '#d85251', '#d59b6a', '#826a5c'],
+  business:      ['#1c4e80', '#7c909a', '#ea6947', '#23282e'],
+  acid:          ['#ff00ff', '#ff7f00', '#c4ff00', '#150f82'],
+  lemonade:      ['#519903', '#e9e92e', '#f7f9ca', '#191a3f'],
+  night:         ['#38bdf8', '#818cf8', '#f472b6', '#1e293b'],
+  coffee:        ['#db924b', '#263e3f', '#10576d', '#120c12'],
+  winter:        ['#047aff', '#463aa2', '#c148ac', '#021431'],
+  dim:           ['#9ca3af', '#6b7280', '#4b5563', '#374151'],
+  nord:          ['#5e81ac', '#81a1c1', '#88c0d0', '#4c566a'],
+  sunset:        ['#ff865b', '#fd6f9c', '#b387fa', '#1b1626'],
+  caramellatte:  ['#d18f50', '#8e6844', '#b25828', '#3b2c23'],
+  abyss:         ['#0077b6', '#00b4d8', '#90e0ef', '#03045e'],
+  silk:          ['#ffc2d4', '#ffb5a7', '#fcd5ce', '#e8e8e4'],
+  midnight:      ['#6366f1', '#22d3ee', '#f59e0b', '#0b1020'],
+  ocean:         ['#0ea5e9', '#14b8a6', '#f97316', '#082f49'],
+  lavender:      ['#a78bfa', '#f0abfc', '#fbcfe8', '#221c35'],
+  mint:          ['#34d399', '#22d3ee', '#a3e635', '#0f2e26'],
+  rose:          ['#fb7185', '#f472b6', '#fda4af', '#2a0d18'],
+  sand:          ['#d4a373', '#ccd5ae', '#faedcd', '#3f3a33'],
+  berry:         ['#be185d', '#7c3aed', '#f59e0b', '#1a0b14'],
+  neon:          ['#00ffc8', '#ff00a0', '#f9f871', '#0a0a12'],
+  vintage:       ['#b5838d', '#6d6875', '#e5989b', '#2f2a2e'],
+  graphite:      ['#6b7280', '#9ca3af', '#f59e0b', '#111318'],
+  sakura:        ['#f472b6', '#c084fc', '#fda4af', '#2b1b26'],
+  deepsea:       ['#1e40af', '#0891b2', '#22d3ee', '#04121f'],
+  mocha:         ['#a16207', '#78350f', '#d97706', '#1c1412'],
+  citrus:        ['#84cc16', '#facc15', '#fb923c', '#1a1d0e'],
+  arctic:        ['#38bdf8', '#a5b4fc', '#e0f2fe', '#0f172a'],
+  ember:         ['#ef4444', '#f97316', '#facc15', '#1a0f0a'],
+  jade:          ['#10b981', '#059669', '#a7f3d0', '#08201a'],
+  plum:          ['#9333ea', '#db2777', '#f0abfc', '#1c0f24'],
+  sky:           ['#0ea5e9', '#7dd3fc', '#e0f2fe', '#0c1b2a'],
+  terracotta:    ['#c2410c', '#ea580c', '#fbbf24', '#2a1a12'],
+  galaxy:        ['#8b5cf6', '#ec4899', '#22d3ee', '#0a0518'],
+  monochrome:    ['#ffffff', '#a3a3a3', '#525252', '#0a0a0a'],
+  sunrise:       ['#fb923c', '#fbbf24', '#fda4af', '#2b1a12'],
+  evergreen:     ['#22c55e', '#84cc16', '#facc15', '#07130c'],
+  cotton:        ['#f9a8d4', '#c4b5fd', '#a7f3d0', '#fdf2f8'],
+  cloud:         ['#60a5fa', '#a78bfa', '#f472b6', '#f8fafc'],
+  paper:         ['#2563eb', '#64748b', '#0d9488', '#f5f5f4'],
+  obsidian:      ['#f59e0b', '#f43f5e', '#38bdf8', '#0c0c11'],
+  cactus:        ['#7cb518', '#f2c14e', '#f78154', '#1e2a1a'],
+  coral:         ['#ff6b6b', '#4ecdc4', '#ffe66d', '#1a1420'],
+  royal:         ['#7c3aed', '#2563eb', '#f59e0b', '#0f0a24'],
+  blush:         ['#f4acb7', '#9d8189', '#ffcad4', '#2b2024'],
+  twilight:      ['#8b5cf6', '#06b6d4', '#fb7185', '#141026'],
+  bamboo:        ['#4d7c0f', '#a3e635', '#fbbf24', '#0f1a0a'],
+  frost:         ['#93c5fd', '#c7d2fe', '#bae6fd', '#0b1220'],
+  magma:         ['#dc2626', '#f97316', '#fde047', '#150a08'],
+  opal:          ['#a5f3fc', '#ddd6fe', '#fbcfe8', '#151a24'],
+  toffee:        ['#b45309', '#92400e', '#fcd34d', '#1a1210']
+};
+
+function contentOn(hex){
+  if(!hex||hex[0]!=='#'||hex.length<7)return'#fff';
+  const r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);
+  return ((0.299*r+0.587*g+0.114*b)/255)>0.55?'#0b0d12':'#fff';
+}
+function lumaHex(hex){
+  if(!hex||hex[0]!=='#'||hex.length<7)return 0.5;
+  const r=parseInt(hex.substr(1,2),16),g=parseInt(hex.substr(3,2),16),b=parseInt(hex.substr(5,2),16);
+  return (0.299*r+0.587*g+0.114*b)/255;
+}
+function shiftHex(hex, delta){
+  if(!hex||hex[0]!=='#'||hex.length<7)return hex;
+  const r=Math.min(255,Math.max(0,parseInt(hex.substr(1,2),16)+delta));
+  const g=Math.min(255,Math.max(0,parseInt(hex.substr(3,2),16)+delta));
+  const b=Math.min(255,Math.max(0,parseInt(hex.substr(5,2),16)+delta));
+  return '#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');
+}
+
+const LEGACY_DEFS = {
   hex:          { p:'#38e0b0', s:'#2bbf96', a:'#7c6cff', n:'#141b2a', b1:'#0b0f16', b2:'#141b2a', b3:'#232d42', bc:'#e8edf7', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  corporate:    { p:'#4b6bfb', s:'#7b92b2', a:'#67cba0', n:'#181a2a', b1:'#ffffff', b2:'#f7f7f8', b3:'#ebebf0', bc:'#181a2a', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  cupcake:      { p:'#65c3c8', s:'#ef9fbc', a:'#eeaf3a', n:'#291334', b1:'#faf7f5', b2:'#efeae6', b3:'#e7e2df', bc:'#291334', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  bumblebee:    { p:'#e0a82e', s:'#f9d72f', a:'#181830', n:'#181830', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#181830', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  emerald:      { p:'#66cc8a', s:'#377cfb', a:'#ea5234', n:'#333c4d', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#333c4d', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  synthwave:    { p:'#e779c1', s:'#58c7f3', a:'#f3cc30', n:'#20134e', b1:'#2d1b69', b2:'#231549', b3:'#1d1043', bc:'#f9f7fd', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  retro:        { p:'#ef9995', s:'#a4cbb4', a:'#ebdc99', n:'#7d7259', b1:'#e4d8b4', b2:'#d7cba5', b3:'#ccc09d', bc:'#7d7259', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  cyberpunk:    { p:'#ff7598', s:'#75d1f0', a:'#c07eec', n:'#423f00', b1:'#ffee00', b2:'#ffe600', b3:'#f5dc00', bc:'#423f00', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  valentine:    { p:'#e96d7b', s:'#a991f7', a:'#88dbdd', n:'#af4670', b1:'#fef6f8', b2:'#fceced', b3:'#f9e0e2', bc:'#632c3b', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  halloween:    { p:'#f28c18', s:'#6d3a9c', a:'#51a800', n:'#1b1d1d', b1:'#212121', b2:'#1b1d1d', b3:'#161818', bc:'#f3f4f6', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  garden:       { p:'#5c7f67', s:'#ecf4e7', a:'#fae5e5', n:'#5d5656', b1:'#e9e7e7', b2:'#e2e0e0', b3:'#dad8d8', bc:'#5d5656', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  forest:       { p:'#1eb854', s:'#1fd65f', a:'#d99330', n:'#110e0e', b1:'#171212', b2:'#1d1717', b3:'#221b1b', bc:'#e0dede', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  aqua:         { p:'#09ecf3', s:'#966fb3', a:'#ffe999', n:'#3b8ea5', b1:'#345da7', b2:'#2e4f93', b3:'#2a4789', bc:'#d9e6f5', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  lofi:         { p:'#0d0d0d', s:'#1a1919', a:'#262626', n:'#000000', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#000000', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  pastel:       { p:'#d1c1d7', s:'#f6cbd1', a:'#b4e9d6', n:'#70acc7', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#000000', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  fantasy:      { p:'#6e0b75', s:'#007ebd', a:'#f8860d', n:'#1f2937', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#1f2937', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  wireframe:    { p:'#b8b8b8', s:'#b8b8b8', a:'#b8b8b8', n:'#ebebeb', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#000000', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  black:        { p:'#333333', s:'#333333', a:'#333333', n:'#141414', b1:'#000000', b2:'#1a1a1a', b3:'#262626', bc:'#cccccc', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  luxury:       { p:'#ffffff', s:'#152747', a:'#513448', n:'#331800', b1:'#09090b', b2:'#171618', b3:'#262527', bc:'#ffffff', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  dracula:      { p:'#ff79c6', s:'#bd93f9', a:'#ffb86c', n:'#414558', b1:'#282a36', b2:'#21222c', b3:'#44475a', bc:'#f8f8f2', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  cmyk:         { p:'#45aeee', s:'#e8488a', a:'#fff232', n:'#1a1a1a', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#000000', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  autumn:       { p:'#8c0327', s:'#d85251', a:'#d59b6a', n:'#826a5c', b1:'#f1f1f1', b2:'#e8e8e8', b3:'#dedede', bc:'#333333', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  business:     { p:'#1c4e80', s:'#7c909a', a:'#ea6947', n:'#23282e', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#23282e', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  acid:         { p:'#ff00ff', s:'#ff7f00', a:'#c4ff00', n:'#150f82', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#150f82', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  lemonade:     { p:'#519903', s:'#e9e92e', a:'#f7f9ca', n:'#191a3f', b1:'#ffffff', b2:'#f9f9f9', b3:'#f3f3f3', bc:'#191a3f', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  night:        { p:'#38bdf8', s:'#818cf8', a:'#f472b6', n:'#1e293b', b1:'#0f172a', b2:'#131c31', b3:'#182337', bc:'#e5e7eb', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  coffee:       { p:'#db924b', s:'#263e3f', a:'#10576d', n:'#120c12', b1:'#20161f', b2:'#2a1d29', b3:'#352637', bc:'#e5ded8', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  winter:       { p:'#047aff', s:'#463aa2', a:'#c148ac', n:'#021431', b1:'#ffffff', b2:'#f1f5f9', b3:'#e2e8f0', bc:'#021431', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  dim:          { p:'#9ca3af', s:'#6b7280', a:'#4b5563', n:'#374151', b1:'#1f2937', b2:'#19202e', b3:'#141b27', bc:'#d1d5db', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  nord:         { p:'#5e81ac', s:'#81a1c1', a:'#88c0d0', n:'#4c566a', b1:'#2e3440', b2:'#3b4252', b3:'#434c5e', bc:'#d8dee9', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  sunset:       { p:'#ff865b', s:'#fd6f9c', a:'#b387fa', n:'#1b1626', b1:'#1b1626', b2:'#221c30', b3:'#2a2338', bc:'#f2eef7', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
-  caramellatte: { p:'#d18f50', s:'#8e6844', a:'#b25828', n:'#3b2c23', b1:'#f7f0e4', b2:'#efe3ce', b3:'#e6d7bd', bc:'#3b2c23', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
-  abyss:        { p:'#0077b6', s:'#00b4d8', a:'#90e0ef', n:'#03045e', b1:'#070f1c', b2:'#0e1729', b3:'#152036', bc:'#c9e0f0', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  corporate:    { p:'#4b6bfb', s:'#7b92b2', a:'#67cba0', n:'#181a2a', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#181a2a', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  cupcake:      { p:'#65c3c8', s:'#ef9fbc', a:'#eeaf3a', n:'#291334', b1:'#faf7f5', b2:'#f1ebe7', b3:'#e9e1db', bc:'#291334', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  bumblebee:    { p:'#e0a82e', s:'#f9d72f', a:'#181830', n:'#181830', b1:'#ffffff', b2:'#f4f4f4', b3:'#e8e8e8', bc:'#181830', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  emerald:      { p:'#66cc8a', s:'#377cfb', a:'#ea5234', n:'#333c4d', b1:'#ffffff', b2:'#f4f4f4', b3:'#e8e8e8', bc:'#333c4d', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  synthwave:    { p:'#e779c1', s:'#58c7f3', a:'#f3cc30', n:'#20134e', b1:'#2b1b5a', b2:'#362670', b3:'#423a89', bc:'#f9f7fd', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  retro:        { p:'#ef9995', s:'#a4cbb4', a:'#ebdc99', n:'#7d7259', b1:'#e4d8b4', b2:'#d7cba5', b3:'#cbbf96', bc:'#4d4a3e', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  cyberpunk:    { p:'#ff7598', s:'#75d1f0', a:'#c07eec', n:'#423f00', b1:'#ffee00', b2:'#ffd600', b3:'#e6c400', bc:'#1b1b1b', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  valentine:    { p:'#e96d7b', s:'#a991f7', a:'#88dbdd', n:'#af4670', b1:'#fdf2f3', b2:'#f8e3e5', b3:'#f0d0d4', bc:'#632c3b', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  halloween:    { p:'#f28c18', s:'#6d3a9c', a:'#51a800', n:'#1b1d1d', b1:'#1a1a1a', b2:'#252525', b3:'#333333', bc:'#f3e6c9', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  garden:       { p:'#5c7f67', s:'#ecf4e7', a:'#fae5e5', n:'#5d5656', b1:'#e9e7e7', b2:'#dedcdc', b3:'#d4d1d1', bc:'#3a3737', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  forest:       { p:'#1eb854', s:'#1fd65f', a:'#d99330', n:'#110e0e', b1:'#171212', b2:'#211a1a', b3:'#2c2323', bc:'#e5dede', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  aqua:         { p:'#09ecf3', s:'#966fb3', a:'#ffe999', n:'#3b8ea5', b1:'#0e1b1d', b2:'#162528', b3:'#1f3033', bc:'#d3f0f5', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  lofi:         { p:'#808080', s:'#4d4d4d', a:'#1a1a1a', n:'#000000', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#000000', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  pastel:       { p:'#d1c1d7', s:'#f6cbd1', a:'#b4e9d6', n:'#70acc7', b1:'#ffffff', b2:'#f2ecf3', b3:'#e5dbe9', bc:'#3a2f40', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  fantasy:      { p:'#6e0b75', s:'#007ebd', a:'#f8860d', n:'#1f2937', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#1f2937', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  wireframe:    { p:'#b8b8b8', s:'#b8b8b8', a:'#b8b8b8', n:'#ebebeb', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#000000', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  black:        { p:'#333333', s:'#333333', a:'#333333', n:'#141414', b1:'#000000', b2:'#0d0d0d', b3:'#1a1a1a', bc:'#ffffff', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  luxury:       { p:'#ffffff', s:'#152747', a:'#513448', n:'#331800', b1:'#09090b', b2:'#1a191b', b3:'#2c2a2d', bc:'#d4d0d6', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  dracula:      { p:'#ff79c6', s:'#bd93f9', a:'#ffb86c', n:'#414558', b1:'#282a36', b2:'#343746', b3:'#424450', bc:'#f8f8f2', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  cmyk:         { p:'#45aeee', s:'#e8488a', a:'#fff232', n:'#1a1a1a', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#1a1a1a', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  autumn:       { p:'#8c0327', s:'#d85251', a:'#d59b6a', n:'#826a5c', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#1f1d1c', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  business:     { p:'#1c4e80', s:'#7c909a', a:'#ea6947', n:'#23282e', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#23282e', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  acid:         { p:'#ff00ff', s:'#ff7f00', a:'#c4ff00', n:'#150f82', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#150f82', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  lemonade:     { p:'#519903', s:'#e9e92e', a:'#f7f9ca', n:'#191a3f', b1:'#ffffff', b2:'#f5f5f5', b3:'#eaeaea', bc:'#191a3f', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  night:        { p:'#38bdf8', s:'#818cf8', a:'#f472b6', n:'#1e293b', b1:'#0f172a', b2:'#1e293b', b3:'#334155', bc:'#cbd5e1', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  coffee:       { p:'#db924b', s:'#263e3f', a:'#10576d', n:'#120c12', b1:'#20161f', b2:'#2d1f2d', b3:'#3a293a', bc:'#e4d4bf', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  winter:       { p:'#047aff', s:'#463aa2', a:'#c148ac', n:'#021431', b1:'#ffffff', b2:'#f2f2f2', b3:'#e6e6e6', bc:'#021431', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  dim:          { p:'#9ca3af', s:'#6b7280', a:'#4b5563', n:'#374151', b1:'#1f2937', b2:'#2d3748', b3:'#3d4a5c', bc:'#f3f4f6', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  nord:         { p:'#5e81ac', s:'#81a1c1', a:'#88c0d0', n:'#4c566a', b1:'#2e3440', b2:'#3b4252', b3:'#434c5e', bc:'#eceff4', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  sunset:       { p:'#ff865b', s:'#fd6f9c', a:'#b387fa', n:'#1b1626', b1:'#1a1626', b2:'#251e36', b3:'#302847', bc:'#e8e2f0', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
+  caramellatte: { p:'#d18f50', s:'#8e6844', a:'#b25828', n:'#3b2c23', b1:'#f9f4ee', b2:'#f2eae0', b3:'#e9dfd2', bc:'#3b2c23', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
+  abyss:        { p:'#0077b6', s:'#00b4d8', a:'#90e0ef', n:'#03045e', b1:'#03045e', b2:'#051a78', b3:'#0a2c8f', bc:'#caf0f8', er:'#ff5d6c', wa:'#ffb454', su:'#38e0b0' },
   silk:         { p:'#ffc2d4', s:'#ffb5a7', a:'#fcd5ce', n:'#e8e8e4', b1:'#ffffff', b2:'#fdf5f5', b3:'#fae9e9', bc:'#3b2c23', er:'#ef4444', wa:'#f59e0b', su:'#10b981' },
 };
+
+function buildThemeDef(name){
+  if(LEGACY_DEFS[name]) return Object.assign({}, LEGACY_DEFS[name]);
+  const sw = THEME_SWATCHES[name] || THEME_SWATCHES.corporate;
+  const p = sw[0], s = sw[1], a = sw[2], n = sw[3];
+  const dark = lumaHex(n) < 0.42;
+  const b1 = dark ? n : '#ffffff';
+  const b2 = dark ? shiftHex(n, 14) : '#f2f2f2';
+  const b3 = dark ? shiftHex(n, 26) : '#e6e6e6';
+  const bc = dark ? '#f3f4f6' : '#181a2a';
+  const er = dark ? '#ff5d6c' : '#ef4444';
+  const wa = dark ? '#ffb454' : '#f59e0b';
+  const su = dark ? '#38e0b0' : '#10b981';
+  return { p, s, a, n, b1, b2, b3, bc, er, wa, su };
+}
+
+const THEME_DEFS = {};
+for(const k of Object.keys(THEME_SWATCHES)){
+  THEME_DEFS[k] = buildThemeDef(k);
+}
+const THEMES = THEME_DEFS;
 const THEME_NAMES = Object.keys(THEMES);
 const THEME_KEY = 'hex-radio-theme';
 const CUSTOM_COLORS_KEY = 'hex-custom-colors';
 const DARK_MODE_KEY = 'hex-dark-mode';
+let currentTheme = 'hex';
+let _customColorsActive = false;
+
+(function(){
+  const rules=[];
+  for(const name of THEME_NAMES){
+    const t=THEME_DEFS[name];
+    rules.push(`[data-theme="${name}"]{--p:${t.p};--pc:${contentOn(t.p)};--s:${t.s};--sc:${contentOn(t.s)};--a:${t.a};--ac:${contentOn(t.a)};--n:${t.n};--nc:${contentOn(t.n)};--b1:${t.b1};--b2:${t.b2};--b3:${t.b3};--bc:${t.bc};--er:${t.er};--wa:${t.wa};--su:${t.su}}`);
+  }
+  const style=document.createElement('style');
+  style.textContent=rules.join('\n');
+  document.head.appendChild(style);
+})();
+
+let _themeColorsCache = null;
+function invalidateThemeColors(){ _themeColorsCache = null; }
+function getSystemThemeColors(){
+  if(_themeColorsCache) return _themeColorsCache;
+  const fb = THEME_DEFS[currentTheme] || THEME_DEFS.hex;
+  let cs = null;
+  try{ cs = getComputedStyle(document.documentElement); }catch(_){}
+  const get = (name, fallback) => {
+    if(!cs) return fallback;
+    const v = cs.getPropertyValue(name).trim();
+    return v || fallback;
+  };
+  _themeColorsCache = {
+    p:  get('--p',  fb.p),
+    a:  get('--a',  fb.a),
+    s:  get('--s',  fb.s),
+    b1: get('--b1', fb.b1),
+    b2: get('--b2', fb.b2),
+    b3: get('--b3', fb.b3),
+    bc: get('--bc', fb.bc)
+  };
+  return _themeColorsCache;
+}
+function parseColor(str){
+  if(!str) return [128,128,128];
+  str = String(str).trim();
+  if(str[0] === '#'){
+    const h = str.slice(1);
+    if(h.length === 3) return [parseInt(h[0]+h[0],16), parseInt(h[1]+h[1],16), parseInt(h[2]+h[2],16)];
+    if(h.length === 6 || h.length === 8) return [parseInt(h.slice(0,2),16), parseInt(h.slice(2,4),16), parseInt(h.slice(4,6),16)];
+  }
+  const m = str.match(/rgba?\(([^)]+)\)/);
+  if(m){ const p = m[1].split(',').map(parseFloat); return [p[0], p[1], p[2]]; }
+  return [128,128,128];
+}
+function mixRgb(a, b, t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t, a[2]+(b[2]-a[2])*t]; }
+function hslToRgb(h, s, l){
+  h = ((h % 360) + 360) % 360 / 360;
+  const q = l < 0.5 ? l * (1 + s) : l + s - l * s;
+  const p = 2 * l - q;
+  const f = (t) => {
+    if(t < 0) t += 1;
+    if(t > 1) t -= 1;
+    if(t < 1/6) return p + (q - p) * 6 * t;
+    if(t < 1/2) return q;
+    if(t < 2/3) return p + (q - p) * (2/3 - t) * 6;
+    return p;
+  };
+  return [Math.round(f(h + 1/3) * 255), Math.round(f(h) * 255), Math.round(f(h - 1/3) * 255)];
+}
+function makeThemePalette(){
+  const c = getSystemThemeColors();
+  const p = parseColor(c.p), a = parseColor(c.a), s = parseColor(c.s);
+  return (t) => {
+    const m = t < 0.5 ? mixRgb(p, a, t * 2) : mixRgb(a, s, (t - 0.5) * 2);
+    return `rgb(${m[0]|0}, ${m[1]|0}, ${m[2]|0})`;
+  };
+}
+function notifyThemeChange(){
+  requestAnimationFrame(() => {
+    try{ if(typeof state !== 'undefined' && state && state.viz && state.viz.onThemeChange) state.viz.onThemeChange(); }catch(_){}
+  });
+}
 
 const CUSTOM_COLOR_SCHEMA = [
   { key: '--p',  label: 'Primary',      def: '#38e0b0' },
@@ -637,37 +964,26 @@ const CUSTOM_COLOR_SCHEMA = [
   { key: '--wa', label: 'Warning',      def: '#ffb454' },
   { key: '--su', label: 'Success',      def: '#38e0b0' },
 ];
-
 function getCustomColors() {
   try {
     const s = localStorage.getItem(CUSTOM_COLORS_KEY);
-    if (s) {
-      const o = JSON.parse(s);
-      if (o && typeof o === 'object' && Object.keys(o).length > 0) return o;
-    }
+    if (s) { const o = JSON.parse(s); if (o && typeof o === 'object' && Object.keys(o).length > 0) return o; }
   } catch {}
   return null;
 }
 function defaultCustomColors() {
-  const o = {};
-  CUSTOM_COLOR_SCHEMA.forEach(c => o[c.key] = c.def);
-  return o;
+  const o = {}; CUSTOM_COLOR_SCHEMA.forEach(c => o[c.key] = c.def); return o;
 }
 function setActiveThemeCard(name) {
-  document.querySelectorAll('.theme-card').forEach(c =>
-    c.classList.toggle('active', c.dataset.theme === name));
+  document.querySelectorAll('.theme-card').forEach(c => c.classList.toggle('active', c.dataset.theme === name));
 }
 function updateCustomSwatch(colors) {
-  const card = document.querySelector('.theme-card[data-theme="custom"]');
-  if (!card) return;
-  const strip = card.querySelector('.swatch-strip');
+  const strip = document.querySelector('.theme-card[data-theme="custom"] .swatch-strip');
   if (!strip) return;
   const c = colors || defaultCustomColors();
   strip.innerHTML = '';
   ['--p', '--s', '--a', '--b2'].forEach(k => {
-    const s = document.createElement('span');
-    s.style.background = c[k] || '#888';
-    strip.appendChild(s);
+    const s = document.createElement('span'); s.style.background = c[k] || '#888'; strip.appendChild(s);
   });
 }
 function syncCustomInputs(colors) {
@@ -679,46 +995,44 @@ function syncCustomInputs(colors) {
 }
 function applyCustomColors(colors, { persist = true } = {}) {
   if (!colors || typeof colors !== 'object') return;
-  const root = document.documentElement;
-  const applied = {};
+  const root = document.documentElement, applied = {};
   CUSTOM_COLOR_SCHEMA.forEach(({ key, def }) => {
-    const val = colors[key] || def;
-    root.style.setProperty(key, val);
-    applied[key] = val;
+    const val = colors[key] || def; root.style.setProperty(key, val); applied[key] = val;
   });
+  if (applied['--p']) root.style.setProperty('--pc', contentOn(applied['--p']));
+  if (applied['--s']) root.style.setProperty('--sc', contentOn(applied['--s']));
+  if (applied['--a']) root.style.setProperty('--ac', contentOn(applied['--a']));
+  if (applied['--n']) root.style.setProperty('--nc', contentOn(applied['--n']));
   root.setAttribute('data-theme', 'custom');
+  _customColorsActive = true;
   if (persist) {
-    try { localStorage.setItem(CUSTOM_COLORS_KEY, JSON.stringify(applied)); } catch {}
-    try { localStorage.setItem(THEME_KEY, 'custom'); } catch {}
+    try { localStorage.setItem(CUSTOM_COLORS_KEY, JSON.stringify(applied)); localStorage.setItem(THEME_KEY, 'custom'); } catch {}
   }
-  setActiveThemeCard('custom');
-  updateCustomSwatch(applied);
-  syncCustomInputs(applied);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m && applied['--p']) m.setAttribute('content', applied['--p']);
+  setActiveThemeCard('custom'); updateCustomSwatch(applied); syncCustomInputs(applied);
+  invalidateThemeColors(); notifyThemeChange();
 }
 function applyTheme(name) {
-  if (name === 'custom') {
-    applyCustomColors(getCustomColors() || defaultCustomColors());
-    return;
-  }
+  if (name === 'custom') { applyCustomColors(getCustomColors() || defaultCustomColors()); return; }
   if (!THEMES[name]) name = 'hex';
-  const t = THEMES[name];
-  const root = document.documentElement;
+  currentTheme = name; _customColorsActive = false;
+  const t = THEMES[name], root = document.documentElement;
   root.setAttribute('data-theme', name);
   Object.entries({
-    '--p': t.p, '--s': t.s, '--a': t.a, '--n': t.n,
+    '--p': t.p, '--pc': contentOn(t.p), '--s': t.s, '--sc': contentOn(t.s),
+    '--a': t.a, '--ac': contentOn(t.a), '--n': t.n, '--nc': contentOn(t.n),
     '--b1': t.b1, '--b2': t.b2, '--b3': t.b3, '--bc': t.bc,
     '--er': t.er, '--wa': t.wa, '--su': t.su,
   }).forEach(([k, v]) => root.style.setProperty(k, v));
   try { localStorage.setItem(THEME_KEY, name); } catch {}
-  setActiveThemeCard(name);
+  const m = document.querySelector('meta[name="theme-color"]');
+  if (m) m.setAttribute('content', t.p);
+  setActiveThemeCard(name); invalidateThemeColors(); notifyThemeChange();
 }
 const applySystemTheme = applyTheme;
-
 function isDarkMode() {
-  try {
-    const s = localStorage.getItem(DARK_MODE_KEY);
-    if (s !== null) return s === 'true';
-  } catch {}
+  try { const s = localStorage.getItem(DARK_MODE_KEY); if (s !== null) return s === 'true'; } catch {}
   return window.matchMedia('(prefers-color-scheme: dark)').matches;
 }
 function applyDarkMode(isDark) {
@@ -727,16 +1041,11 @@ function applyDarkMode(isDark) {
   const toggle = document.getElementById('dark-toggle');
   if (toggle) toggle.checked = isDark;
 }
-function loadSettings() {
-  applyDarkMode(isDarkMode());
-}
+function loadSettings() { applyDarkMode(isDarkMode()); }
 function loadSavedTheme() {
   let saved = null;
   try { saved = localStorage.getItem(THEME_KEY); } catch {}
-  if (saved === 'custom') {
-    const custom = getCustomColors();
-    if (custom) { applyCustomColors(custom, { persist: false }); return; }
-  }
+  if (saved === 'custom') { const custom = getCustomColors(); if (custom) { applyCustomColors(custom, { persist: false }); return; } }
   if (saved && THEMES[saved]) { applyTheme(saved); return; }
   applyTheme(isDarkMode() ? 'hex' : 'corporate');
 }
@@ -745,35 +1054,22 @@ function buildThemeGallery() {
   if (!grid) return;
   grid.innerHTML = '';
   THEME_NAMES.forEach(name => {
-    const t = THEMES[name];
+    const t = THEMES[name], sw = THEME_SWATCHES[name] || [t.p, t.s, t.a, t.n];
     const card = document.createElement('button');
-    card.className = 'theme-card';
-    card.dataset.theme = name;
-    const strip = document.createElement('div');
-    strip.className = 'swatch-strip';
-    [t.p, t.s, t.a, t.b2].forEach(c => {
-      const s = document.createElement('span'); s.style.background = c; strip.appendChild(s);
-    });
+    card.className = 'theme-card'; card.dataset.theme = name;
+    const strip = document.createElement('div'); strip.className = 'swatch-strip';
+    sw.forEach(c => { const s = document.createElement('span'); s.style.background = c; strip.appendChild(s); });
     card.appendChild(strip);
-    const label = document.createElement('span');
-    label.className = 'theme-label';
-    label.textContent = name;
+    const label = document.createElement('span'); label.className = 'theme-label'; label.textContent = name;
     card.appendChild(label);
-    card.addEventListener('click', () => {
-      applyTheme(name);
-      toast(`🎨 Theme: ${name}`);
-    });
+    card.addEventListener('click', () => { applyTheme(name); toast(`🎨 Theme: ${name}`); });
     grid.appendChild(card);
   });
   const customCard = document.createElement('button');
-  customCard.className = 'theme-card';
-  customCard.dataset.theme = 'custom';
-  const cStrip = document.createElement('div');
-  cStrip.className = 'swatch-strip';
+  customCard.className = 'theme-card'; customCard.dataset.theme = 'custom';
+  const cStrip = document.createElement('div'); cStrip.className = 'swatch-strip';
   customCard.appendChild(cStrip);
-  const cLabel = document.createElement('span');
-  cLabel.className = 'theme-label';
-  cLabel.textContent = 'custom';
+  const cLabel = document.createElement('span'); cLabel.className = 'theme-label'; cLabel.textContent = 'custom';
   customCard.appendChild(cLabel);
   customCard.addEventListener('click', () => {
     applyCustomColors(getCustomColors() || defaultCustomColors());
@@ -793,67 +1089,48 @@ function buildCustomColorInputs() {
   if (!wrap) return;
   const saved = getCustomColors() || defaultCustomColors();
   wrap.innerHTML = CUSTOM_COLOR_SCHEMA.map(({ key, label }) => `
-    <label class="cc-field">
-      <span>${label}</span>
-      <input type="color" id="cc-${key.replace('--','')}" data-cc-key="${key}" value="${saved[key] || '#000000'}" />
-    </label>
+    <label class="cc-field"><span>${label}</span><input type="color" id="cc-${key.replace('--','')}" data-cc-key="${key}" value="${saved[key] || '#000000'}" /></label>
   `).join('');
   wrap.querySelectorAll('input[type="color"]').forEach(input => {
     input.addEventListener('input', () => {
       const colors = {};
-      wrap.querySelectorAll('input[type="color"]').forEach(inp => {
-        colors[inp.dataset.ccKey] = inp.value;
-      });
+      wrap.querySelectorAll('input[type="color"]').forEach(inp => { colors[inp.dataset.ccKey] = inp.value; });
       applyCustomColors(colors);
     });
   });
 }
 function openThemePanel() {
-  const p = document.getElementById('theme-panel');
-  if (!p) return;
-  buildThemeGallery();
-  buildCustomColorInputs();
+  const p = document.getElementById('theme-panel'); if (!p) return;
+  buildThemeGallery(); buildCustomColorInputs();
   syncCustomInputs(getCustomColors() || defaultCustomColors());
   updateCustomSwatch(getCustomColors() || defaultCustomColors());
-  const current = document.documentElement.getAttribute('data-theme') || 'hex';
-  setActiveThemeCard(current);
+  setActiveThemeCard(document.documentElement.getAttribute('data-theme') || 'hex');
   p.hidden = false;
 }
-function closeThemePanel() {
-  const p = document.getElementById('theme-panel');
-  if (p) p.hidden = true;
-}
+function closeThemePanel() { const p = document.getElementById('theme-panel'); if (p) p.hidden = true; }
 document.getElementById('theme-btn').addEventListener('click', () => {
-  const p = document.getElementById('theme-panel');
-  if (!p) return;
+  const p = document.getElementById('theme-panel'); if (!p) return;
   if (p.hidden) openThemePanel(); else closeThemePanel();
 });
 document.getElementById('theme-close').addEventListener('click', closeThemePanel);
 document.addEventListener('click', (e) => {
   const p = document.getElementById('theme-panel');
-  if (!p || p.hidden) return;
-  if (p.contains(e.target) || document.getElementById('theme-btn').contains(e.target)) return;
+  if (!p || p.hidden || p.contains(e.target) || document.getElementById('theme-btn').contains(e.target)) return;
   closeThemePanel();
 });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeThemePanel(); });
 function bindDarkToggle() {
-  const toggle = document.getElementById('dark-toggle');
-  if (!toggle) return;
+  const toggle = document.getElementById('dark-toggle'); if (!toggle) return;
   toggle.addEventListener('change', (e) => {
-    const dark = e.target.checked;
-    applyDarkMode(dark);
-    let saved = null;
-    try { saved = localStorage.getItem(THEME_KEY); } catch {}
-    if (saved === 'custom') {
-      toast('Dark-mode preference saved. Custom theme overrides it.', 3200);
-      return;
-    }
+    const dark = e.target.checked; applyDarkMode(dark);
+    let saved = null; try { saved = localStorage.getItem(THEME_KEY); } catch {}
+    if (saved === 'custom') { toast('Dark-mode preference saved. Custom theme overrides it.', 3200); return; }
     applyTheme(dark ? 'hex' : 'corporate');
     toast(dark ? '🌙 Dark mode enabled' : '☀️ Light mode enabled');
   });
 }
 function bindCustomReset() {
-  const btn = document.getElementById('custom-reset');
-  if (!btn) return;
+  const btn = document.getElementById('custom-reset'); if (!btn) return;
   btn.addEventListener('click', () => {
     try { localStorage.removeItem(CUSTOM_COLORS_KEY); } catch {}
     applyCustomColors(defaultCustomColors());
@@ -861,7 +1138,17 @@ function bindCustomReset() {
   });
 }
 
-/* ======================= constants ======================= */
+/* =====================================================================
+   ARTWORK + GIF FALLBACKS
+   ===================================================================== */
+var ART = 'https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi07HxFegxoRFUOacOJp6PEFwKoYnPffV3fE1v5zR6RtQsDRlXE3E-CDdhIV8JXyLYOkTTi8UiFknjQPWtc41OKyTkzPH-wEQovybqC2ceFqt7l_pzIqxoM65W3uxJVux8RmU-r7AujOujkP2mU2BihP7m9JAIK41nmEkuz4mMh6sPVkcGIceCdI-f2RYg9/s1600/1000221428.gif';
+var HEX_URL = 'https://hexsleuth.github.io/HEX-AI-RADIO-Browser/';
+var GIF_ALBUMS = [ ART, ART ];
+var NOTIF_ICON =
+  'data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">' +
+  '<circle cx="50" cy="50" r="45" fill="%234b6bfb"/>' +
+  '<text x="50" y="60" text-anchor="middle" font-size="50" fill="white">🎵</text></svg>';
+
 const MIRRORS = [
   "https://all.api.radio-browser.info",
   "https://de1.api.radio-browser.info",
@@ -887,58 +1174,30 @@ const RB_API_INFO = {
   auth: "None — no API keys, no accounts, no tokens",
   formats: "JSON (XML, CSV, M3U also available)",
   contracts: [
-    {
-      id: "stations",
-      name: "Stations API",
-      desc: "Search, browse, and resolve ~50,000 live radio stations.",
-      endpoints: [
-        "/json/stations/search",
-        "/json/stations/topclick/{n}",
-        "/json/stations/byuuid/{uuid}",
-        "/json/stations/bycountrycodeexact/{cc}",
-      ],
-    },
-    {
-      id: "categories",
-      name: "Categories API",
-      desc: "Countries, tags, languages, and codecs used across the directory.",
-      endpoints: [
-        "/json/countries",
-        "/json/tags",
-        "/json/languages",
-        "/json/codecs",
-      ],
-    },
-    {
-      id: "interactions",
-      name: "Interactions API",
-      desc: "Click and vote telemetry used to rank popular stations.",
-      endpoints: [
-        "/json/url/{uuid}",
-        "/json/click/{uuid}",
-        "/json/vote/{uuid}",
-        "/json/votes/{uuid}",
-      ],
-    },
-    {
-      id: "service",
-      name: "Service API",
-      desc: "Mirror discovery, stats, and health for the round-robin pool.",
-      endpoints: [
-        "/json/servers",
-        "/json/stats",
-        "/json/config",
-      ],
-    },
+    { id: "stations", name: "Stations API", desc: "Search, browse, and resolve ~50,000 live radio stations.", endpoints: ["/json/stations/search", "/json/stations/topclick/{n}", "/json/stations/byuuid/{uuid}", "/json/stations/bycountrycodeexact/{cc}"] },
+    { id: "categories", name: "Categories API", desc: "Countries, tags, languages, and codecs used across the directory.", endpoints: ["/json/countries", "/json/tags", "/json/languages", "/json/codecs"] },
+    { id: "interactions", name: "Interactions API", desc: "Click and vote telemetry used to rank popular stations.", endpoints: ["/json/url/{uuid}", "/json/click/{uuid}", "/json/vote/{uuid}", "/json/votes/{uuid}"] },
+    { id: "service", name: "Service API", desc: "Mirror discovery, stats, and health for the round-robin pool.", endpoints: ["/json/servers", "/json/stats", "/json/config"] },
   ],
   tags: ["Music", "Radio", "Streaming", "Open Source", "Open Data"],
 };
 
-const FFMPEG_CDN = {
-  ffmpeg: "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js",
-  util:   "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js",
-  core:   "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd",
-};
+const FFMPEG_CDN_LIST = [
+  {
+    version: "0.12.10",
+    ffmpeg: "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js",
+    worker: "https://cdn.jsdelivr.net/npm/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js",
+    util:   "https://cdn.jsdelivr.net/npm/@ffmpeg/util@0.12.1/dist/umd/index.js",
+    core:   "https://cdn.jsdelivr.net/npm/@ffmpeg/core@0.12.6/dist/umd",
+  },
+  {
+    version: "0.12.10-unpkg",
+    ffmpeg: "https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/ffmpeg.js",
+    worker: "https://unpkg.com/@ffmpeg/ffmpeg@0.12.10/dist/umd/814.ffmpeg.js",
+    util:   "https://unpkg.com/@ffmpeg/util@0.12.1/dist/umd/index.js",
+    core:   "https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd",
+  }
+];
 const FFMPEG_LIBS = ["libavutil","libavcodec","libavformat","libavdevice","libavfilter","libswscale","libswresample"];
 const ENCODERS = {
   mp3:{codec:"libmp3lame",ext:"mp3",mime:"audio/mpeg",lossy:true,fmt:"mp3"},
@@ -958,8 +1217,13 @@ const FILTER_PRESETS = {
   "bass-boost":{label:"Bass boost",chain:"equalizer=f=80:t=q:w=2:g=6"},
   "stereo-wide":{label:"Stereo widen (stereotools)",chain:"stereotools=mlev=1.5"},
 };
-const LS = { fav:"hex.favorites.v1", recent:"hex.recent.v1", vol:"hex.volume.v1", art:"hex.aiart.v1", model:"hex.aimodel.v1", forceJina:"hex.forcejina.v1", live:"hex.liveurls.v1", countries:"hex.countries.v1" };
+const LS = {
+  fav:"hex.favorites.v1", recent:"hex.recent.v1", vol:"hex.volume.v1",
+  art:"hex.aiart.v1", model:"hex.aimodel.v1", forceJina:"hex.forcejina.v1",
+  live:"hex.liveurls.v1", countries:"hex.countries.v1", pwaDismissed:"hex.pwa.dismissed.v1"
+};
 const PAGE = 60;
+const TOP_PAGE = 100;
 const MAX_RECENT = 40;
 const API_MAX = 50000;
 const FF_OPTS_LS = "hex.ffopts.v1";
@@ -979,7 +1243,6 @@ const AI_MODELS = [
 ];
 const FALLBACK_CHAIN = ["openai","mistral","llama","deepseek"];
 
-/* ======================= helpers ======================= */
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
@@ -1011,7 +1274,7 @@ function loadScript(src) {
   return new Promise((resolve, reject) => {
     if (document.querySelector(`script[src="${src}"]`)) return resolve();
     const s = document.createElement("script");
-    s.src = src; s.onload = resolve; s.onerror = reject;
+    s.src = src; s.crossOrigin = "anonymous"; s.onload = resolve; s.onerror = reject;
     document.head.appendChild(s);
   });
 }
@@ -1023,10 +1286,10 @@ function countryFlagEmoji(code) {
 /* ======================= state ======================= */
 const state = {
   view:"top", query:"", tag:"", country:"", language:"", codec:"", minBitrate:"",
-  order:"clickcount", offset:0, items:[],
+  order:"clickcount", offset:0, topOffset:0, hasMoreTop:true, items:[],
   favorites: loadLS(LS.fav, []),
   recent: loadLS(LS.recent, []),
-  current:null, loading:false,
+  current:null, loading:false, playing:false, lastNotifiedId:null,
   aiModel: loadLS(LS.model, "openai"),
   forceJina: loadLS(LS.forceJina, false),
   lastVia:"direct",
@@ -1037,7 +1300,6 @@ let aiArt = loadLS(LS.art, {});
 let liveUrlOverrides = loadLS(LS.live, {});
 let cachedCountries = loadLS(LS.countries, []);
 const renderedIds = new Set();
-/* Guard so loadMore can't run twice concurrently */
 let loadMoreInFlight = false;
 
 /* ======================= IndexedDB ======================= */
@@ -1096,7 +1358,7 @@ async function jinaThrottle() {
   if (now - jinaWindowStart > JINA_WINDOW) { jinaCalls = 0; jinaWindowStart = now; }
   if (jinaCalls >= JINA_RATE_LIMIT) {
     await new Promise(r => setTimeout(r, JINA_WINDOW - (now - jinaWindowStart) + 500));
-    jinaCalls = 0; jinaWindowStart = Date.now();
+    jinaCalls = 0; jinaWindowStart = now;
   }
   const gap = now - lastJinaCall;
   if (gap < JINA_MIN_GAP) await new Promise(r => setTimeout(r, JINA_MIN_GAP - gap));
@@ -1199,24 +1461,15 @@ function updateProxyStatus(isError = false) {
   try {
     const ctl = new AbortController();
     const timer = setTimeout(() => ctl.abort(), 4000);
-    try {
-      const res = await fetch(url, { signal: ctl.signal });
-      if (res.ok) servers = await res.json();
-    } catch {} finally { clearTimeout(timer); }
+    try { const res = await fetch(url, { signal: ctl.signal }); if (res.ok) servers = await res.json(); } catch {} finally { clearTimeout(timer); }
   } catch {}
   if (!servers) { try { servers = extractJSON(await jinaFetch(url, { timeout: 12000, retries: 0 })); } catch {} }
   if (!Array.isArray(servers)) return;
-  const list = servers
-    .map(s => "https://" + String(s.name || "").replace(/^https?:\/\//,""))
-    .filter(u => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u));
-  if (list.length) {
-    list.forEach(u => { if (!MIRRORS.includes(u)) MIRRORS.push(u); });
-  }
+  const list = servers.map(s => "https://" + String(s.name || "").replace(/^https?:\/\//,"")).filter(u => /^https:\/\/[a-z0-9.-]+\.[a-z]{2,}$/i.test(u));
+  if (list.length) list.forEach(u => { if (!MIRRORS.includes(u)) MIRRORS.push(u); });
 })();
 
-/* ==================================================================
-   HEX-RADIO LIVE URL SYNC
-   ================================================================== */
+/* ======================= HEX - AI RADIO live sync ======================= */
 function parseHexRadioContent(text) {
   const out = [];
   if (!text || typeof text !== "string") return out;
@@ -1228,102 +1481,56 @@ function parseHexRadioContent(text) {
   } catch {}
   const fence = text.match(/```(?:json)?\s*([\s\S]*?)```/);
   if (fence) {
-    try {
-      const json = JSON.parse(fence[1].trim());
-      if (Array.isArray(json)) return json;
-      if (json && Array.isArray(json.stations)) return json.stations;
-    } catch {}
+    try { const json = JSON.parse(fence[1].trim()); if (Array.isArray(json)) return json; if (json && Array.isArray(json.stations)) return json.stations; } catch {}
   }
   const linkRe = /\[([^\]]{1,200})\]\((https?:\/\/[^\s)]+)\)/g;
   let m;
   while ((m = linkRe.exec(text)) !== null) {
     const [, name, url] = m;
-    if (/\.(mp3|m3u8|aac|ogg|opus|flac)(\?|$)/i.test(url) || /stream|radio|live/i.test(url)) {
-      out.push({ name, url, url_resolved: url });
-    }
+    if (/\.(mp3|m3u8|aac|ogg|opus|flac)(\?|$)/i.test(url) || /stream|radio|live/i.test(url)) out.push({ name, url, url_resolved: url });
   }
   const hrefRe = /href=["'](https?:\/\/[^"']+\.(?:mp3|m3u8|aac|ogg|opus|flac)[^"']*)["']/gi;
   while ((m = hrefRe.exec(text)) !== null) {
     const url = m[1];
-    if (!out.find(s => s.url === url)) {
-      out.push({ name: url.split('/').pop() || 'Station', url, url_resolved: url });
-    }
+    if (!out.find(s => s.url === url)) out.push({ name: url.split('/').pop() || 'Station', url, url_resolved: url });
   }
   const rawRe = /(https?:\/\/[^\s"'<>]+\.(?:mp3|m3u8|aac|ogg|opus|flac)(?:\?[^\s"'<>]*)?)/gi;
   while ((m = rawRe.exec(text)) !== null) {
     const url = m[1];
-    if (!out.find(s => s.url === url)) {
-      out.push({ name: url.split('/').pop() || 'Station', url, url_resolved: url });
-    }
+    if (!out.find(s => s.url === url)) out.push({ name: url.split('/').pop() || 'Station', url, url_resolved: url });
   }
   return out;
 }
-
 async function fetchHexRadioLiveUrls(setStatus) {
   const parsed = [];
-  setStatus?.("🛰️ Fetching HEX-RADIO page…");
+  setStatus?.("🛰️ Fetching HEX - AI RADIO page…");
   try {
-    const pageUrl = HEX_RADIO_URL;
     let text = null;
-    try {
-      const res = await fetch(pageUrl);
-      if (res.ok) text = await res.text();
-    } catch {}
-    if (!text) {
-      text = await jinaFetch(pageUrl, { timeout: 20000 });
-    }
-    if (text) {
-      const stations = parseHexRadioContent(text);
-      parsed.push(...stations);
-      console.log(`[HEX-RADIO] parsed ${stations.length} entries from page`);
-    }
-  } catch (e) { console.warn("[HEX-RADIO] page fetch failed:", e.message); }
-
+    try { const res = await fetch(HEX_RADIO_URL); if (res.ok) text = await res.text(); } catch {}
+    if (!text) text = await jinaFetch(HEX_RADIO_URL, { timeout: 20000 });
+    if (text) parsed.push(...parseHexRadioContent(text));
+  } catch (e) { console.warn("[HEX - AI RADIO] page fetch failed:", e.message); }
   setStatus?.("📡 Fetching verified live stations from radio-browser…");
   try {
-    const working = await apiRetry("/json/stations/search", {
-      limit: 2000, order: "clickcount", reverse: true, hidebroken: true
-    });
+    const working = await apiRetry("/json/stations/search", { limit: 2000, order: "clickcount", reverse: true, hidebroken: true });
     if (Array.isArray(working)) {
       working.forEach(s => {
-        if (s.stationuuid && (s.url_resolved || s.url)) {
-          parsed.push({
-            stationuuid: s.stationuuid,
-            url_resolved: s.url_resolved || s.url,
-            url: s.url,
-            name: s.name,
-          });
-        }
+        if (s.stationuuid && (s.url_resolved || s.url)) parsed.push({ stationuuid: s.stationuuid, url_resolved: s.url_resolved || s.url, url: s.url, name: s.name });
       });
-      console.log(`[radio-browser] fetched ${working.length} live stations`);
     }
   } catch (e) { console.warn("[radio-browser] fetch failed:", e.message); }
-
   let count = 0;
   for (const s of parsed) {
     const url = s.url_resolved || s.url;
     if (!url) continue;
-    if (s.stationuuid) {
-      if (liveUrlOverrides[s.stationuuid] !== url) {
-        liveUrlOverrides[s.stationuuid] = url;
-        count++;
-      }
-    } else if (s.name) {
-      const key = "name:" + s.name.toLowerCase().trim();
-      if (liveUrlOverrides[key] !== url) {
-        liveUrlOverrides[key] = url;
-        count++;
-      }
-    }
+    if (s.stationuuid) { if (liveUrlOverrides[s.stationuuid] !== url) { liveUrlOverrides[s.stationuuid] = url; count++; } }
+    else if (s.name) { const key = "name:" + s.name.toLowerCase().trim(); if (liveUrlOverrides[key] !== url) { liveUrlOverrides[key] = url; count++; } }
   }
   if (count > 0) saveLS(LS.live, liveUrlOverrides);
   return count;
 }
-
 function pickStationUrl(s) {
-  if (s.stationuuid && liveUrlOverrides[s.stationuuid]) {
-    return liveUrlOverrides[s.stationuuid];
-  }
+  if (s.stationuuid && liveUrlOverrides[s.stationuuid]) return liveUrlOverrides[s.stationuuid];
   const nameKey = "name:" + (s.name || "").toLowerCase().trim();
   if (liveUrlOverrides[nameKey]) return liveUrlOverrides[nameKey];
   const a = streamUrl(s);
@@ -1331,163 +1538,113 @@ function pickStationUrl(s) {
   const b = s.url && !isHttpsBlocked(s.url) ? s.url : "";
   return b || a;
 }
-
 async function syncHexRadioManual() {
-  const btn = $("#sync-hexradio");
-  btn.disabled = true;
-  const original = btn.innerHTML;
+  const btn = $("#sync-hexradio"); btn.disabled = true; const original = btn.innerHTML;
   btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Syncing…';
   try {
     const count = await fetchHexRadioLiveUrls((msg) => { btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> ${msg}`; });
-    if (count > 0) toast(`✅ Synced ${count.toLocaleString()} live URLs from HEX-RADIO + radio-browser`);
+    if (count > 0) toast(`✅ Synced ${count.toLocaleString()} live URLs from HEX - AI RADIO + radio-browser`);
     else toast("⚠️ No new live URLs found");
-  } catch (e) {
-    console.error(e);
-    toast("❌ HEX-RADIO sync failed: " + e.message);
-  } finally {
-    btn.disabled = false;
-    btn.innerHTML = original;
-  }
+  } catch (e) { toast("❌ HEX - AI RADIO sync failed: " + e.message); }
+  finally { btn.disabled = false; btn.innerHTML = original; }
 }
-
 async function syncHexRadioSilent() {
   try {
     const count = await fetchHexRadioLiveUrls();
-    if (count > 0) toast(`🛰️ Auto-synced ${count.toLocaleString()} live URLs from HEX-RADIO`, 3500);
-  } catch (e) { console.warn("Silent HEX-RADIO sync failed", e); }
+    if (count > 0) toast(`🛰️ Auto-synced ${count.toLocaleString()} live URLs from HEX - AI RADIO`, 3500);
+  } catch {}
 }
 
-/* ======================= countries auto-load ======================= */
+/* ======================= countries ======================= */
 async function loadAllCountries(setStatus) {
   setStatus?.("🌍 Fetching all countries…");
   let countries = [];
-  try {
-    const data = await apiRetry("/json/countries", {});
-    if (Array.isArray(data)) countries = data;
-  } catch (e) { console.warn("countries fetch failed", e); }
-
-  if (!countries.length && cachedCountries.length) {
-    countries = cachedCountries;
-  }
-
+  try { const data = await apiRetry("/json/countries", {}); if (Array.isArray(data)) countries = data; } catch {}
+  if (!countries.length && cachedCountries.length) countries = cachedCountries;
   if (countries.length) {
-    countries = countries
-      .filter(c => c && c.iso_3166_1 && c.name && (c.stationcount || 0) > 0)
-      .sort((a, b) => (b.stationcount || 0) - (a.stationcount || 0));
-    cachedCountries = countries;
-    saveLS(LS.countries, countries);
-    populateCountryDropdown(countries);
+    countries = countries.filter(c => c && c.iso_3166_1 && c.name && (c.stationcount || 0) > 0).sort((a, b) => (b.stationcount || 0) - (a.stationcount || 0));
+    cachedCountries = countries; saveLS(LS.countries, countries); populateCountryDropdown(countries);
     return countries.length;
   }
   return 0;
 }
-
 function populateCountryDropdown(countries) {
-  const cSel = $("#f-country");
-  if (!cSel) return;
+  const cSel = $("#f-country"); if (!cSel) return;
   const current = cSel.value;
   cSel.innerHTML = '<option value="">Any country</option>';
   countries.forEach(c => {
-    const o = document.createElement("option");
-    o.value = c.iso_3166_1;
-    o.textContent = `${c.name} (${(c.stationcount || 0).toLocaleString()})`;
-    cSel.appendChild(o);
+    const o = document.createElement("option"); o.value = c.iso_3166_1;
+    o.textContent = `${c.name} (${(c.stationcount || 0).toLocaleString()})`; cSel.appendChild(o);
   });
   if (current) cSel.value = current;
 }
 
 /* ======================= free AI ======================= */
 async function aiTextOnce(prompt, model, timeoutMs = 18000) {
-  const ctl = new AbortController();
-  const timer = setTimeout(() => ctl.abort(), timeoutMs);
+  const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), timeoutMs);
   const seed = 42 + (Date.now() % 1000);
   try {
     const res = await fetch(`${POLLI_TEXT}/openai`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ model, seed, temperature: 0.7, messages: [{ role: "user", content: prompt }] }),
-      signal: ctl.signal,
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ model, seed, temperature: 0.7, messages: [{ role: "user", content: prompt }] }), signal: ctl.signal,
     });
     if (res.ok) {
       const ct = res.headers.get("content-type") || "";
       if (ct.includes("application/json")) {
-        const data = await res.json();
-        const txt = data?.choices?.[0]?.message?.content;
+        const data = await res.json(); const txt = data?.choices?.[0]?.message?.content;
         if (txt && txt.trim()) { clearTimeout(timer); return txt.trim(); }
-      } else {
-        const txt = (await res.text()).trim();
-        if (txt) { clearTimeout(timer); return txt; }
-      }
+      } else { const txt = (await res.text()).trim(); if (txt) { clearTimeout(timer); return txt; } }
     }
   } catch (e) { if (e.name === "AbortError") { clearTimeout(timer); throw e; } }
   const url = `${POLLI_TEXT}/${encodeURIComponent(prompt)}?model=${encodeURIComponent(model)}&seed=${seed}&nologo=true`;
-  const res2 = await fetch(url, { signal: ctl.signal });
-  clearTimeout(timer);
+  const res2 = await fetch(url, { signal: ctl.signal }); clearTimeout(timer);
   if (!res2.ok) throw new Error(`AI HTTP ${res2.status} (${model})`);
-  const txt = (await res2.text()).trim();
-  if (!txt) throw new Error(`Empty AI response (${model})`);
+  const txt = (await res2.text()).trim(); if (!txt) throw new Error(`Empty AI response (${model})`);
   return txt;
 }
 async function aiTextWithFallback(prompt, primary, onAttempt) {
   const chain = [primary, ...FALLBACK_CHAIN.filter(m => m !== primary)];
   let lastErr;
   for (let i = 0; i < chain.length; i++) {
-    try {
-      if (onAttempt) onAttempt(chain[i], i + 1, chain.length);
-      return { text: await aiTextOnce(prompt, chain[i]), model: chain[i] };
-    } catch (e) { lastErr = e; if (e.name === "AbortError") throw e; }
+    try { if (onAttempt) onAttempt(chain[i], i + 1, chain.length); return { text: await aiTextOnce(prompt, chain[i]), model: chain[i] }; }
+    catch (e) { lastErr = e; if (e.name === "AbortError") throw e; }
   }
   throw lastErr || new Error("All AI models failed");
 }
-
 const MOOD_MAP = {
-  chill:["chillout","lounge","ambient"], relax:["ambient","chillout","classical"],
-  study:["lofi","chillout","classical"], work:["lofi","chillout","focus"],
-  party:["dance","house","edm"], dance:["dance","house","techno"],
-  jazz:["jazz","smooth-jazz","bebop"], rock:["rock","classic-rock","alternative"],
-  pop:["pop","top-40","hits"], hiphop:["hiphop","rap","rnb"], rap:["rap","hiphop"],
-  classical:["classical","opera","symphony"], news:["news","talk"],
-  talk:["talk","news"], sport:["sport","talk"], country:["country","americana"],
-  electronic:["electronic","techno","house"], metal:["metal","heavy-metal"],
-  punk:["punk","rock"], folk:["folk","acoustic","americana"], blues:["blues","jazz"],
-  reggae:["reggae","dancehall"], latin:["latin","salsa","reggaeton"],
-  bollywood:["bollywood","hindi","filmi"], hindi:["hindi","bollywood"],
-  tamil:["tamil","kollywood"], morning:["morning","easy-listening"],
-  night:["lounge","chillout","ambient"], rainy:["chillout","ambient","lofi"],
-  sunny:["pop","tropical","summer"], sad:["blues","acoustic","emotional"],
-  happy:["pop","dance","upbeat"], workout:["dance","edm","hiphop"],
-  yoga:["ambient","new-age","chillout"], sleep:["ambient","sleep","relax"],
-  meditation:["meditation","ambient","new-age"], retro:["80s","70s","oldies"],
-  oldies:["oldies","60s","70s"], kpop:["kpop","korean"], anime:["anime","jpop"],
-  gaming:["electronic","edm","game"], cooking:["jazz","acoustic","easy-listening"],
-  coffee:["jazz","acoustic","lounge"], pub:["rock","irish","folk"],
-  church:["gospel","christian","choral"], christmas:["christmas","holiday"],
-  lofi:["lofi","chillhop","chillout"], techno:["techno","electronic","trance"],
-  ambient:["ambient","drone","new-age"], soul:["soul","rnb","funk"],
-  funk:["funk","disco","soul"], disco:["disco","funk","70s"],
-  indie:["indie","alternative","indie-rock"], alternative:["alternative","indie-rock"],
-  punkrock:["punk","punk-rock","hardcore"], trance:["trance","psytrance","electronic"],
+  chill:["chillout","lounge","ambient"], relax:["ambient","chillout","classical"], study:["lofi","chillout","classical"],
+  work:["lofi","chillout","focus"], party:["dance","house","edm"], dance:["dance","house","techno"],
+  jazz:["jazz","smooth-jazz","bebop"], rock:["rock","classic-rock","alternative"], pop:["pop","top-40","hits"],
+  hiphop:["hiphop","rap","rnb"], rap:["rap","hiphop"], classical:["classical","opera","symphony"],
+  news:["news","talk"], talk:["talk","news"], sport:["sport","talk"], country:["country","americana"],
+  electronic:["electronic","techno","house"], metal:["metal","heavy-metal"], punk:["punk","rock"],
+  folk:["folk","acoustic","americana"], blues:["blues","jazz"], reggae:["reggae","dancehall"],
+  latin:["latin","salsa","reggaeton"], bollywood:["bollywood","hindi","filmi"], hindi:["hindi","bollywood"],
+  tamil:["tamil","kollywood"], morning:["morning","easy-listening"], night:["lounge","chillout","ambient"],
+  rainy:["chillout","ambient","lofi"], sunny:["pop","tropical","summer"], sad:["blues","acoustic","emotional"],
+  happy:["pop","dance","upbeat"], workout:["dance","edm","hiphop"], yoga:["ambient","new-age","chillout"],
+  sleep:["ambient","sleep","relax"], meditation:["meditation","ambient","new-age"], retro:["80s","70s","oldies"],
+  oldies:["oldies","60s","70s"], kpop:["kpop","korean"], anime:["anime","jpop"], gaming:["electronic","edm","game"],
+  cooking:["jazz","acoustic","easy-listening"], coffee:["jazz","acoustic","lounge"], pub:["rock","irish","folk"],
+  church:["gospel","christian","choral"], christmas:["christmas","holiday"], lofi:["lofi","chillhop","chillout"],
+  techno:["techno","electronic","trance"], ambient:["ambient","drone","new-age"], soul:["soul","rnb","funk"],
+  funk:["funk","disco","soul"], disco:["disco","funk","70s"], indie:["indie","alternative","indie-rock"],
+  alternative:["alternative","indie-rock"], punkrock:["punk","punk-rock","hardcore"], trance:["trance","psytrance","electronic"],
   house:["house","deep-house","tech-house"], edm:["edm","dance","electro"],
 };
 function heuristicTags(mood) {
-  const words = mood.toLowerCase().split(/\s+/).filter(Boolean);
-  const hits = [];
+  const words = mood.toLowerCase().split(/\s+/).filter(Boolean); const hits = [];
   for (const w of words) {
     if (MOOD_MAP[w]) { hits.push(...MOOD_MAP[w]); if (hits.length >= 4) break; }
-    for (const [k, v] of Object.entries(MOOD_MAP)) {
-      if (w.includes(k) || k.includes(w)) { hits.push(...v); break; }
-    }
+    for (const [k, v] of Object.entries(MOOD_MAP)) { if (w.includes(k) || k.includes(w)) { hits.push(...v); break; } }
     if (hits.length >= 4) break;
   }
   if (!hits.length) hits.push(mood.toLowerCase().replace(/\s+/g,"-"), "various", "mixed");
   return [...new Set(hits)].slice(0, 3);
 }
-
-/* ======================= AI discovery ======================= */
 const AI_PHASES = { IDLE:"idle", THINKING:"thinking", SEARCHING:"searching", DONE:"done", ERROR:"error" };
 function setAIStatus(phase, text, { progress = null } = {}) {
-  const wrap = $("#ai-status");
-  $("#ai-status-text").textContent = text;
+  const wrap = $("#ai-status"); $("#ai-status-text").textContent = text;
   wrap.classList.remove("ok","err","warn","loading");
   if (phase === AI_PHASES.THINKING || phase === AI_PHASES.SEARCHING) wrap.classList.add("loading");
   else if (phase === AI_PHASES.DONE) wrap.classList.add("ok");
@@ -1511,25 +1668,16 @@ async function aiDiscover(mood, model) {
     setAIStatus(AI_PHASES.THINKING, `🧠 ${model} is analysing your mood…`, { progress: 0.05 });
     let tags = [], usedAI = false;
     try {
-      const prompt =
-`You are a music curator picking live radio genres.
-User's mood: "${mood}"
-
-Reply with ONLY 3 genre tags on one line, comma-separated, lowercase, no explanation.
-Tags must be single words or short-hyphenated (e.g. "jazz", "lo-fi", "smooth-jazz", "classic-rock").
-Example output: jazz,chillout,acoustic`;
+      const prompt = `You are a music curator picking live radio genres.\nUser's mood: "${mood}"\n\nReply with ONLY 3 genre tags on one line, comma-separated, lowercase, no explanation.\nTags must be single words or short-hyphenated (e.g. "jazz", "lo-fi", "smooth-jazz", "classic-rock").\nExample output: jazz,chillout,acoustic`;
       const { text, model: usedModel } = await aiTextWithFallback(prompt, model, (m, i, t) => {
         setAIStatus(AI_PHASES.THINKING, `🧠 Trying ${m}… (${i}/${t})`, { progress: 0.05 + i * 0.02 });
       });
       usedAI = true;
-      tags = text.split(/[,\n]/).map(t => t.trim().toLowerCase()
-        .replace(/^[\-*\d.\s"'`]+/, "").replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-"))
-        .filter(t => t && t.length > 1 && t.length < 40).slice(0, 3);
+      tags = text.split(/[,\n]/).map(t => t.trim().toLowerCase().replace(/^[\-*\d.\s"'`]+/, "").replace(/[^\w\- ]+/g, "").replace(/\s+/g, "-")).filter(t => t && t.length > 1 && t.length < 40).slice(0, 3);
       if (usedModel !== model) toast(`Model ${model} failed — used ${usedModel}`, 3000);
-    } catch (e) {
+    } catch {
       setAIStatus(AI_PHASES.SEARCHING, "⚠️ AI unavailable — using built-in keyword mapper…", { progress: 0.15 });
-      tags = heuristicTags(mood);
-      await new Promise(r => setTimeout(r, 300));
+      tags = heuristicTags(mood); await new Promise(r => setTimeout(r, 300));
     }
     if (!tags.length) tags = heuristicTags(mood);
     setAIStatus(AI_PHASES.SEARCHING, `📡 Searching for ${tags.map(t=>`“${t}”`).join(", ")}…`, { progress: 0.2 });
@@ -1537,32 +1685,18 @@ Example output: jazz,chillout,acoustic`;
     await Promise.all(tags.map(async (tag) => {
       try {
         const list = await apiRetry("/json/stations/search", { tag, limit: 40, hidebroken: true, order: "clickcount", reverse: true });
-        completed++;
-        const fresh = (list || []).filter(s => s.stationuuid);
-        perTagResults[tag] = fresh.length;
+        completed++; const fresh = (list || []).filter(s => s.stationuuid); perTagResults[tag] = fresh.length;
         fresh.forEach(s => { if (!seen.has(s.stationuuid)) seen.set(s.stationuuid, s); });
-        if (state.view === "ai") {
-          const newOnes = fresh.slice(0, 12).filter(s => !renderedIds.has(s.stationuuid));
-          appendStations(newOnes);
-        }
+        if (state.view === "ai") appendStations(fresh.slice(0, 12).filter(s => !renderedIds.has(s.stationuuid)));
         setAIStatus(AI_PHASES.SEARCHING, `📡 ${completed}/${tags.length} tags done · ${seen.size} stations…`, { progress: 0.2 + (completed / tags.length) * 0.7 });
-      } catch (err) { completed++; perTagResults[tag] = 0; }
+      } catch { completed++; perTagResults[tag] = 0; }
     }));
-    if (state.items.length > 500) {
-      state.items.forEach(s => {
-        const hay = ((s.name||"") + " " + (s.tags||"")).toLowerCase();
-        if (tags.some(t => hay.includes(t.replace(/-/g," ")) || hay.includes(t))) {
-          if (!seen.has(s.stationuuid)) seen.set(s.stationuuid, s);
-        }
-      });
-    }
     const results = Array.from(seen.values()).sort((a,b) => (b.clickcount||0) - (a.clickcount||0)).slice(0, 150);
     const remaining = results.filter(s => !renderedIds.has(s.stationuuid));
     if (remaining.length) appendStations(remaining);
     state.items = results; state.offset = 0;
     $("#title").textContent = `AI picks for “${mood}”`;
-    const tagSummary = tags.map(t => `${t}${perTagResults[t] !== undefined ? ` (${perTagResults[t]})` : ""}`).join(", ");
-    $("#count").textContent = `${results.length} stations · tags: ${tagSummary}`;
+    $("#count").textContent = `${results.length} stations · tags: ${tags.map(t => `${t}${perTagResults[t] !== undefined ? ` (${perTagResults[t]})` : ""}`).join(", ")}`;
     $("#more-wrap").hidden = true;
     if (!results.length) {
       $("#grid").innerHTML = `<div class="empty"><b>No stations found</b>Try a different mood or pick another model.</div>`;
@@ -1571,20 +1705,28 @@ Example output: jazz,chillout,acoustic`;
       setAIStatus(AI_PHASES.DONE, `✨ ${results.length} stations${usedAI?"":" (offline fallback)"} · tags: ${tags.join(", ")}`, { progress: 1 });
     }
   } catch (e) {
-    console.error(e);
     setAIStatus(AI_PHASES.ERROR, "❌ " + (e.message || "AI discovery failed"), { progress: 1 });
   } finally { goBtn.disabled = false; }
 }
 
-/* ======================= AI cover art ======================= */
-function updatePlayerArt(s) {
-  const art = aiArt[s.stationuuid] || logoUrl(s.favicon);
-  if (art) {
-    $("#p-art").innerHTML = `<img alt="" src="${esc(art)}" onerror="this.remove()">` +
-      (aiArt[s.stationuuid] ? `<span class="ai-tag">AI</span>` : "");
-  } else {
-    $("#p-art").innerHTML = `<span style="font-weight:800;color:color-mix(in srgb, var(--bc) 45%, transparent)">${esc((s.name||"?").charAt(0).toUpperCase())}</span>`;
+/* ======================= AI cover art + GIF fallback ======================= */
+function resolveTrackGifArt(s) {
+  if (!s) return ART;
+  const id = s.stationuuid || s.id;
+  if (id && aiArt[id]) return aiArt[id];
+  const fav = logoUrl(s.favicon);
+  if (fav) return fav;
+  if (id) {
+    const idx = Math.abs(String(id).split("").reduce((h, c) => ((h * 31) + c.charCodeAt(0)) | 0, 0)) % GIF_ALBUMS.length;
+    return GIF_ALBUMS[idx] || ART;
   }
+  return ART;
+}
+function updatePlayerArt(s) {
+  const art = resolveTrackGifArt(s) || ART;
+  const isAi = !!(s && s.stationuuid && aiArt[s.stationuuid]);
+  $("#p-art").innerHTML = `<img alt="" src="${esc(art)}" onerror="this.onerror=null;this.src='${esc(ART)}'">` +
+    (isAi ? `<span class="ai-tag">AI</span>` : "");
 }
 function aiImageUrl(prompt, seed = 0) {
   return `${POLLI_IMG}/${encodeURIComponent(prompt)}?width=512&height=512&nologo=true&seed=${seed}`;
@@ -1598,189 +1740,82 @@ async function generateAIArt(s) {
   aiArt[s.stationuuid] = url;
   saveLS(LS.art, aiArt);
   updatePlayerArt(s);
+  updateMediaSession(s);
+  refreshCardStates();
   toast("✨ AI art ready");
 }
 
-/* ==================================================================
-   DATA VIEW — Radio Browser API reference
-   ================================================================== */
+/* ======================= DATA VIEW ======================= */
 async function fetchJSONSmart(url, { timeout = 15000 } = {}) {
   try {
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), timeout);
-    try {
-      const res = await fetch(url, { headers: { Accept: "application/json" }, signal: ctl.signal });
-      if (res.ok) return await res.json();
-    } finally { clearTimeout(timer); }
+    const ctl = new AbortController(); const timer = setTimeout(() => ctl.abort(), timeout);
+    try { const res = await fetch(url, { headers: { Accept: "application/json" }, signal: ctl.signal }); if (res.ok) return await res.json(); } finally { clearTimeout(timer); }
   } catch {}
-  try {
-    const txt = await jinaFetch(url, { timeout: timeout + 5000, retries: 0 });
-    return extractJSON(txt);
-  } catch { return null; }
+  try { return extractJSON(await jinaFetch(url, { timeout: timeout + 5000, retries: 0 })); } catch { return null; }
 }
-
 function renderContracts() {
-  const grid = $("#contract-grid");
-  if (!grid) return;
+  const grid = $("#contract-grid"); if (!grid) return;
   grid.innerHTML = RB_API_INFO.contracts.map(c => `
-    <article class="contract">
-      <div class="contract-head">
-        <span class="contract-id">${esc(c.id.toUpperCase())}</span>
-        <h4>${esc(c.name)}</h4>
-      </div>
-      <p>${esc(c.desc)}</p>
-      <div class="contract-ep">${
-        c.endpoints.map(e =>
-          `<code data-copy="${esc(RB_API_INFO.apiRoot + e)}" title="Copy full URL">${esc(e)}</code>`
-        ).join("")
-      }</div>
-    </article>
+    <article class="contract"><div class="contract-head"><span class="contract-id">${esc(c.id.toUpperCase())}</span><h4>${esc(c.name)}</h4></div><p>${esc(c.desc)}</p>
+      <div class="contract-ep">${c.endpoints.map(e => `<code data-copy="${esc(RB_API_INFO.apiRoot + e)}" title="Copy full URL">${esc(e)}</code>`).join("")}</div></article>
   `).join("");
 }
-
 function renderEndpoints() {
-  const list = $("#endpoint-list");
-  if (!list) return;
-  const seen = new Set();
-  const rows = [];
+  const list = $("#endpoint-list"); if (!list) return;
+  const seen = new Set(), rows = [];
   RB_API_INFO.contracts.forEach(c => c.endpoints.forEach(e => {
-    if (seen.has(e)) return;
-    seen.add(e);
-    rows.push(
-      `<button class="ep-row" data-copy="${esc(RB_API_INFO.apiRoot + e)}" title="Copy full URL">
-        <code>${esc(e)}</code><i class="fa-regular fa-copy"></i>
-      </button>`
-    );
+    if (seen.has(e)) return; seen.add(e);
+    rows.push(`<button class="ep-row" data-copy="${esc(RB_API_INFO.apiRoot + e)}" title="Copy full URL"><code>${esc(e)}</code><i class="fa-regular fa-copy"></i></button>`);
   }));
   list.innerHTML = rows.join("");
 }
-
 function renderDataShell() {
-  const wrap = $("#data-content");
-  if (!wrap) return;
+  const wrap = $("#data-content"); if (!wrap) return;
   const info = RB_API_INFO;
   wrap.innerHTML = `
     <div class="data-grid">
-      <section class="data-card">
-        <h3><i class="fa-solid fa-key" style="color:var(--acc)"></i> Access model</h3>
-        <p>${esc(info.auth)}. Responses are <b>${esc(info.formats)}</b>.</p>
-        <div class="data-kv">
-          <div><span>API root</span><code>${esc(info.apiRoot)}</code></div>
-          <div><span>Round-robin DNS pool</span><code>${esc(info.dnsPool)}</code></div>
-          <div><span>Indexed on</span><a href="${esc(info.apisIo)}" target="_blank" rel="noopener">apis.io</a></div>
-          <div><span>Homepage</span><a href="${esc(info.home)}" target="_blank" rel="noopener">radio-browser.info</a></div>
-          <div><span>Docs</span><a href="${esc(info.docs)}" target="_blank" rel="noopener">api.radio-browser.info</a></div>
-        </div>
-      </section>
-      <section class="data-card">
-        <h3><i class="fa-solid fa-heart-pulse" style="color:var(--acc)"></i> Service status</h3>
-        <div id="data-status">checking…</div>
-      </section>
-      <section class="data-card">
-        <h3><i class="fa-solid fa-chart-simple" style="color:var(--acc)"></i> Directory stats</h3>
-        <div id="data-stats">loading…</div>
-      </section>
+      <section class="data-card"><h3><i class="fa-solid fa-key" style="color:var(--acc)"></i> Access model</h3><p>${esc(info.auth)}. Responses are <b>${esc(info.formats)}</b>.</p>
+        <div class="data-kv"><div><span>API root</span><code>${esc(info.apiRoot)}</code></div><div><span>Round-robin DNS pool</span><code>${esc(info.dnsPool)}</code></div><div><span>Indexed on</span><a href="${esc(info.apisIo)}" target="_blank" rel="noopener">apis.io</a></div><div><span>Homepage</span><a href="${esc(info.home)}" target="_blank" rel="noopener">radio-browser.info</a></div><div><span>Docs</span><a href="${esc(info.docs)}" target="_blank" rel="noopener">api.radio-browser.info</a></div></div></section>
+      <section class="data-card"><h3><i class="fa-solid fa-heart-pulse" style="color:var(--acc)"></i> Service status</h3><div id="data-status">checking…</div></section>
+      <section class="data-card"><h3><i class="fa-solid fa-chart-simple" style="color:var(--acc)"></i> Directory stats</h3><div id="data-stats">loading…</div></section>
     </div>
-    <section class="data-card">
-      <h3><i class="fa-solid fa-file-contract" style="color:var(--acc)"></i> API contracts <span class="data-badge">4 · indexed on APIs.io</span></h3>
-      <p class="data-sub">Each contract groups related endpoints. Click any path to copy the full URL.</p>
-      <div class="contract-grid" id="contract-grid"></div>
-    </section>
-    <section class="data-card">
-      <h3><i class="fa-solid fa-tags" style="color:var(--acc)"></i> Tagged areas</h3>
-      <div class="data-tags">${info.tags.map(t => `<span class="data-tag">${esc(t)}</span>`).join("")}</div>
-    </section>
-    <section class="data-card">
-      <h3><i class="fa-solid fa-server" style="color:var(--acc)"></i> Round-robin DNS pool</h3>
-      <div id="server-pool">loading…</div>
-    </section>
-    <section class="data-card">
-      <h3><i class="fa-solid fa-terminal" style="color:var(--acc)"></i> Endpoint explorer</h3>
-      <p class="data-sub">All paths are relative to <code>${esc(info.apiRoot)}</code>. Add <code>?limit=N&hidebroken=true</code> as needed.</p>
-      <div id="endpoint-list"></div>
-    </section>
+    <section class="data-card"><h3><i class="fa-solid fa-file-contract" style="color:var(--acc)"></i> API contracts <span class="data-badge">4 · indexed on APIs.io</span></h3><p class="data-sub">Each contract groups related endpoints. Click any path to copy the full URL.</p><div class="contract-grid" id="contract-grid"></div></section>
+    <section class="data-card"><h3><i class="fa-solid fa-tags" style="color:var(--acc)"></i> Tagged areas</h3><div class="data-tags">${info.tags.map(t => `<span class="data-tag">${esc(t)}</span>`).join("")}</div></section>
+    <section class="data-card"><h3><i class="fa-solid fa-server" style="color:var(--acc)"></i> Round-robin DNS pool</h3><div id="server-pool">loading…</div></section>
+    <section class="data-card"><h3><i class="fa-solid fa-terminal" style="color:var(--acc)"></i> Endpoint explorer</h3><p class="data-sub">All paths are relative to <code>${esc(info.apiRoot)}</code>. Add <code>?limit=N&hidebroken=true</code> as needed.</p><div id="endpoint-list"></div></section>
   `;
-  renderContracts();
-  renderEndpoints();
-  refreshDataStatus();
+  renderContracts(); renderEndpoints(); refreshDataStatus();
 }
-
 async function refreshDataStatus() {
-  const statusEl = $("#data-status");
-  const poolEl = $("#server-pool");
-  const statsEl = $("#data-stats");
-
+  const statusEl = $("#data-status"), poolEl = $("#server-pool"), statsEl = $("#data-stats");
   const servers = await fetchJSONSmart("https://all.api.radio-browser.info/json/servers", { timeout: 12000 });
-  if (statusEl) {
-    statusEl.innerHTML = (Array.isArray(servers) && servers.length)
-      ? `<div class="status-ok"><i class="fa-solid fa-circle-check"></i> Pool reachable · ${servers.length} mirrors</div>`
-      : `<div class="status-err"><i class="fa-solid fa-triangle-exclamation"></i> Pool unreachable — falling back to jina</div>`;
-  }
-  if (poolEl) {
-    if (Array.isArray(servers) && servers.length) {
-      poolEl.innerHTML = `<table class="pool-table">
-        <thead><tr><th>Mirror</th><th>IPv4</th><th>IPv6</th><th>Status</th></tr></thead>
-        <tbody>${servers.map(s => `
-          <tr>
-            <td><code>${esc(s.name || "")}</code></td>
-            <td>${s.ip4 ? '<i class="fa-solid fa-check status-yes"></i>' : '—'}</td>
-            <td>${s.ip6 ? '<i class="fa-solid fa-check status-yes"></i>' : '—'}</td>
-            <td>${/^ok$/i.test(s.status || '') ? '<span class="pill-ok">online</span>' : esc(s.status || 'unknown')}</td>
-          </tr>`).join("")}</tbody></table>`;
-    } else {
-      poolEl.innerHTML = `<div class="status-err">Couldn't load server pool.</div>`;
-    }
-  }
-
+  if (statusEl) statusEl.innerHTML = (Array.isArray(servers) && servers.length) ? `<div class="status-ok"><i class="fa-solid fa-circle-check"></i> Pool reachable · ${servers.length} mirrors</div>` : `<div class="status-err"><i class="fa-solid fa-triangle-exclamation"></i> Pool unreachable — falling back to jina</div>`;
+  if (poolEl) poolEl.innerHTML = (Array.isArray(servers) && servers.length)
+    ? `<table class="pool-table"><thead><tr><th>Mirror</th><th>IPv4</th><th>IPv6</th><th>Status</th></tr></thead><tbody>${servers.map(s => `<tr><td><code>${esc(s.name || "")}</code></td><td>${s.ip4 ? '<i class="fa-solid fa-check status-yes"></i>' : '—'}</td><td>${s.ip6 ? '<i class="fa-solid fa-check status-yes"></i>' : '—'}</td><td>${/^ok$/i.test(s.status || '') ? '<span class="pill-ok">online</span>' : esc(s.status || 'unknown')}</td></tr>`).join("")}</tbody></table>`
+    : `<div class="status-err">Couldn't load server pool.</div>`;
   const stats = await fetchJSONSmart("https://all.api.radio-browser.info/json/stats", { timeout: 12000 });
-  if (statsEl) {
-    if (stats && typeof stats === "object") {
-      statsEl.innerHTML = `
-        <div class="stat"><b>${(stats.stations||0).toLocaleString()}</b><span>stations</span></div>
-        <div class="stat"><b>${(stats.countries||0).toLocaleString()}</b><span>countries</span></div>
-        <div class="stat"><b>${(stats.tags||0).toLocaleString()}</b><span>tags</span></div>
-        <div class="stat"><b>${(stats.languages||0).toLocaleString()}</b><span>languages</span></div>
-      `;
-    } else {
-      statsEl.innerHTML = `<div class="status-err">Stats unavailable.</div>`;
-    }
-  }
+  if (statsEl) statsEl.innerHTML = (stats && typeof stats === "object")
+    ? `<div class="stat"><b>${(stats.stations||0).toLocaleString()}</b><span>stations</span></div><div class="stat"><b>${(stats.countries||0).toLocaleString()}</b><span>countries</span></div><div class="stat"><b>${(stats.tags||0).toLocaleString()}</b><span>tags</span></div><div class="stat"><b>${(stats.languages||0).toLocaleString()}</b><span>languages</span></div>`
+    : `<div class="status-err">Stats unavailable.</div>`;
 }
-
 function loadDataView() {
-  $("#ai-panel").hidden = true;
-  $("#data-panel").hidden = false;
-  $("#grid").hidden = true;
-  $("#more-wrap").hidden = true;
-  $("#more-loader").classList.remove("show");
-  $("#title").textContent = "Data — Radio Browser API";
-  $("#count").textContent = "4 contracts · no API keys · round-robin DNS pool";
+  $("#ai-panel").hidden = true; $("#data-panel").hidden = false; $("#grid").hidden = true;
+  $("#more-wrap").hidden = true; $("#more-loader").classList.remove("show");
+  $("#title").textContent = "Data — Radio Browser API"; $("#count").textContent = "4 contracts · no API keys · round-robin DNS pool";
   renderDataShell();
 }
-
-/* Copy-to-clipboard for any [data-copy] element inside the data panel */
 $("#data-panel").addEventListener("click", async (e) => {
-  const el = e.target.closest("[data-copy]");
-  if (!el) return;
-  const url = el.dataset.copy;
-  try {
-    await navigator.clipboard.writeText(url);
-    toast("📋 Copied: " + url, 2600);
-  } catch {
-    prompt("Copy URL:", url);
-  }
+  const el = e.target.closest("[data-copy]"); if (!el) return;
+  try { await navigator.clipboard.writeText(el.dataset.copy); toast("📋 Copied: " + el.dataset.copy, 2600); } catch { prompt("Copy URL:", el.dataset.copy); }
 });
 
-/* ======================= FFmpeg ======================= */
-let ffmpegInstance = null;
-let ffmpegLoading = null;
-let ffmpegVersions = null;
-let _progressCallback = null;
-let ffmpegLogBuffer = [];
+/* ======================= FFmpeg (Resilient Worker + Fallback) ======================= */
+let ffmpegInstance = null, ffmpegLoading = null, ffmpegVersions = null, _progressCallback = null, ffmpegLogBuffer = [];
+let ffmpegWorkerBlobUrl = null;
+
 function formatVerLine(v) { return v.replace(/\s*\/\s*/g, " / ").replace(/\s+/g, " ").trim(); }
 function renderLibVersions() {
-  const tags = $("#lib-tags");
-  if (!tags) return;
+  const tags = $("#lib-tags"); if (!tags) return;
   tags.innerHTML = FFMPEG_LIBS.map(lib => {
     const v = ffmpegVersions && ffmpegVersions[lib];
     return `<span class="lib-tag ${v ? "loaded" : "pending"}" title="${v ? esc(formatVerLine(v)) : "not yet loaded"}">${lib}${v ? " " + esc(formatVerLine(v).split(" ")[0]) : ""}</span>`;
@@ -1788,64 +1823,112 @@ function renderLibVersions() {
   const hint = $("#lib-hint");
   if (hint) hint.textContent = ffmpegVersions ? `✅ ${Object.keys(ffmpegVersions).length} / 7 loaded` : "loads on first encode";
 }
+
+function logFFmpeg(type, message) {
+  ffmpegLogBuffer.push({ type, message, t: Date.now() });
+  if (ffmpegLogBuffer.length > 300) ffmpegLogBuffer.splice(0, ffmpegLogBuffer.length - 300);
+  const pre = $("#ff-log");
+  if (pre) {
+    pre.textContent = ffmpegLogBuffer.slice(-100).map(l => `${l.type === "stderr" ? "!" : " "} ${l.message}`).join("\n");
+    pre.scrollTop = pre.scrollHeight;
+  }
+}
+
+async function createSameOriginWorkerURL(workerUrl, baseDir) {
+  if (ffmpegWorkerBlobUrl) return ffmpegWorkerBlobUrl;
+  const res = await fetch(workerUrl, { mode: "cors", credentials: "omit" });
+  if (!res.ok) throw new Error(`Worker fetch HTTP ${res.status}`);
+  let code = await res.text();
+  code = code.replace(/(importScripts\s*\(\s*["'])(\.\/)?([^"']+)(["']\s*\))/g, (_, pre, _dot, file, post) => {
+    const resolved = /^https?:\/\//i.test(file) ? file : `${baseDir}/${file}`;
+    return `${pre}${resolved}${post}`;
+  });
+  const shim = `
+    self.__HEX_BASE_DIR__ = ${JSON.stringify(baseDir)};
+    const _OrigWorker = self.Worker;
+    if (_OrigWorker) {
+      self.Worker = new Proxy(_OrigWorker, {
+        construct(target, args) {
+          let u = args[0];
+          if (typeof u === "string" && !/^https?:|^blob:/i.test(u)) {
+            u = self.__HEX_BASE_DIR__ + "/" + u.replace(/^\\.\\//, "");
+          } else if (u && typeof u === "object" && u.href && !u.href.startsWith("blob:")) {
+            u = u.href;
+          }
+          return new target(u, args[1]);
+        }
+      });
+    }
+  `;
+  const blob = new Blob([shim + "\n" + code], { type: "application/javascript" });
+  ffmpegWorkerBlobUrl = URL.createObjectURL(blob);
+  return ffmpegWorkerBlobUrl;
+}
+
 async function loadFFmpeg() {
   if (ffmpegInstance) return ffmpegInstance;
   if (ffmpegLoading) return ffmpegLoading;
+
   ffmpegLoading = (async () => {
-    await loadScript(FFMPEG_CDN.ffmpeg);
-    await loadScript(FFMPEG_CDN.util);
-    const { FFmpeg } = window.FFmpegWASM;
-    const { toBlobURL } = window.FFmpegUtil;
-    const ff = new FFmpeg();
-    ff.on("log", ({ type, message }) => {
-      if (!message) return;
-      ffmpegLogBuffer.push({ type, message, t: Date.now() });
-      if (ffmpegLogBuffer.length > 300) ffmpegLogBuffer.splice(0, ffmpegLogBuffer.length - 300);
-      for (const line of message.split("\n")) {
-        const m = line.match(/\b(lib(?:av|sw)\w+)\s+([\d.]+\s*\/\s*[\d.]+)/);
-        if (m) {
-          if (!ffmpegVersions) ffmpegVersions = {};
-          ffmpegVersions[m[1]] = m[2];
-          renderLibVersions();
+    let lastErr;
+    for (const cdn of FFMPEG_CDN_LIST) {
+      try {
+        logFFmpeg("info", `Trying FFmpeg CDN: ${cdn.ffmpeg}`);
+        await loadScript(cdn.ffmpeg);
+        await loadScript(cdn.util);
+        const FFmpegWASM = window.FFmpegWASM;
+        const FFmpegUtil = window.FFmpegUtil;
+        if (!FFmpegWASM?.FFmpeg || !FFmpegUtil?.toBlobURL) {
+          throw new Error("FFmpeg UMD globals missing");
         }
+        const { FFmpeg } = FFmpegWASM;
+        const { toBlobURL } = FFmpegUtil;
+
+        const ff = new FFmpeg();
+        ff.on("log", ({ type, message }) => {
+          if (!message) return;
+          logFFmpeg(type, message);
+          for (const line of message.split("\n")) {
+            const m = line.match(/\b(lib(?:av|sw)\w+)\s+([\d.]+\s*\/\s*[\d.]+)/);
+            if (m) { if (!ffmpegVersions) ffmpegVersions = {}; ffmpegVersions[m[1]] = m[2]; renderLibVersions(); }
+          }
+        });
+        ff.on("progress", ({ progress, time }) => { if (_progressCallback) _progressCallback(progress, time); });
+
+        const baseDir = cdn.worker.slice(0, cdn.worker.lastIndexOf("/"));
+        const classWorkerURL = await createSameOriginWorkerURL(cdn.worker, baseDir);
+        const coreURL = await toBlobURL(`${cdn.core}/ffmpeg-core.js`, "text/javascript");
+        const wasmURL = await toBlobURL(`${cdn.core}/ffmpeg-core.wasm`, "application/wasm");
+
+        await ff.load({ classWorkerURL, coreURL, wasmURL });
+        ffmpegInstance = ff;
+        try { await ff.exec(["-version"]); } catch {}
+        return ff;
+      } catch (e) {
+        lastErr = e;
+        logFFmpeg("stderr", `CDN attempt failed (${cdn.version}): ${e?.message || e}`);
+        if (ffmpegWorkerBlobUrl) { try { URL.revokeObjectURL(ffmpegWorkerBlobUrl); } catch {} ffmpegWorkerBlobUrl = null; }
       }
-      const pre = $("#ff-log");
-      if (pre) {
-        const lines = ffmpegLogBuffer.slice(-100).map(l => `${l.type === "stderr" ? "!" : " "} ${l.message}`);
-        pre.textContent = lines.join("\n");
-        pre.scrollTop = pre.scrollHeight;
-      }
-    });
-    ff.on("progress", ({ progress, time }) => { if (_progressCallback) _progressCallback(progress, time); });
-    const coreURL = await toBlobURL(`${FFMPEG_CDN.core}/ffmpeg-core.js`, "text/javascript");
-    const wasmURL = await toBlobURL(`${FFMPEG_CDN.core}/ffmpeg-core.wasm`, "application/wasm");
-    await ff.load({ coreURL, wasmURL });
-    ffmpegInstance = ff;
-    try { await ff.exec(["-version"]); } catch {}
-    return ff;
+    }
+    throw new Error(lastErr?.message || "Failed to initialize FFmpeg worker");
   })();
-  return ffmpegLoading;
-}
-async function fetchChunked(url, maxMs, maxBytes) {
-  const ctl = new AbortController();
-  const connectTimer = setTimeout(() => ctl.abort(), 15000);
+
   try {
-    const res = await fetch(url, { signal: ctl.signal, mode: "cors" });
-    clearTimeout(connectTimer);
+    return await ffmpegLoading;
+  } finally {
+    if (!ffmpegInstance) ffmpegLoading = null;
+  }
+}
+
+async function fetchChunked(url, maxMs, maxBytes) {
+  const ctl = new AbortController(); const connectTimer = setTimeout(() => ctl.abort(), 15000);
+  try {
+    const res = await fetch(url, { signal: ctl.signal, mode: "cors" }); clearTimeout(connectTimer);
     if (!res.ok) throw new Error("HTTP " + res.status);
-    const reader = res.body.getReader();
-    const chunks = [];
-    let total = 0;
+    const reader = res.body.getReader(); const chunks = []; let total = 0;
     const readTimer = setTimeout(() => { try { reader.cancel(); } catch {} }, maxMs);
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-        chunks.push(value); total += value.length;
-        if (total >= maxBytes) { try { await reader.cancel(); } catch {} break; }
-      }
-    } catch {}
-    finally { clearTimeout(readTimer); }
+    try { while (true) { const { done, value } = await reader.read(); if (done) break; chunks.push(value); total += value.length; if (total >= maxBytes) { try { reader.cancel(); } catch {} break; } } }
+    catch {} finally { clearTimeout(readTimer); }
     return new Blob(chunks);
   } finally { clearTimeout(connectTimer); }
 }
@@ -1859,28 +1942,18 @@ async function fetchStreamSmart(url, maxSeconds, bitrateKbps) {
   ];
   let lastErr;
   for (const c of candidates) {
-    try {
-      const blob = await fetchChunked(c.url, maxSeconds * 1000, maxBytes);
-      if (blob && blob.size > 2000) return { blob, via: c.label };
-    } catch (e) { lastErr = e; }
+    try { const blob = await fetchChunked(c.url, maxSeconds * 1000, maxBytes); if (blob && blob.size > 2000) return { blob, via: c.label }; } catch (e) { lastErr = e; }
   }
   throw new Error("All fetch paths failed (" + (lastErr?.message || "unknown") + ")");
 }
 async function fetchImageSmart(url) {
-  const candidates = [url, `https://corsproxy.io/?${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`];
-  for (const u of candidates) {
-    try {
-      const res = await fetch(u, { mode: "cors" });
-      if (!res.ok) continue;
-      const b = await res.blob();
-      if (b.size > 500) return b;
-    } catch {}
+  for (const u of [url, `https://corsproxy.io/?${encodeURIComponent(url)}`, `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`]) {
+    try { const res = await fetch(u, { mode: "cors" }); if (!res.ok) continue; const b = await res.blob(); if (b.size > 500) return b; } catch {}
   }
   return null;
 }
 function buildFFmpegArgs(opts, hasCover) {
-  const enc = ENCODERS[opts.format];
-  const args = ["-i", "input.bin"];
+  const enc = ENCODERS[opts.format]; const args = ["-i", "input.bin"];
   if (hasCover && (opts.format === "mp3" || opts.format === "m4a")) args.push("-i", "cover.jpg");
   if (opts.trimStart > 0) args.push("-ss", String(opts.trimStart));
   if (opts.duration > 0) args.push("-t", String(opts.duration));
@@ -1889,58 +1962,51 @@ function buildFFmpegArgs(opts, hasCover) {
   args.push("-c:a", enc.codec);
   if (enc.lossy && opts.format !== "flac" && opts.format !== "wav") args.push("-b:a", `${opts.bitrate}k`);
   if (opts.format === "flac") args.push("-compression_level", "8");
-  args.push("-ar", String(opts.sampleRate));
-  args.push("-ac", String(opts.channels));
+  args.push("-ar", String(opts.sampleRate), "-ac", String(opts.channels));
   if (hasCover && (opts.format === "mp3" || opts.format === "m4a")) {
     args.push("-map", "0:a", "-map", "1:v", "-c:v", "mjpeg", "-disposition:v", "attached_pic");
     if (opts.format === "m4a") args.push("-movflags", "+faststart");
   }
-  args.push("-f", enc.fmt);
-  args.push(`output.${enc.ext}`);
+  args.push("-f", enc.fmt, `output.${enc.ext}`);
   return args;
 }
 async function ffmpegEncode(s, opts, setStatus, setProgress) {
-  setStatus("⚡ Loading FFmpeg.wasm — full libav* stack (~25 MB)…");
-  const ff = await loadFFmpeg();
-  setStatus(`✅ Loaded: ${Object.keys(ffmpegVersions || {}).filter(k => FFMPEG_LIBS.includes(k)).length}/7 libraries`);
-  let hasCover = false;
-  if (opts.embedArt && (opts.format === "mp3" || opts.format === "m4a")) {
-    const artUrl = aiArt[s.stationuuid] || logoUrl(s.favicon);
-    if (artUrl) {
-      try {
-        setStatus("🖼️ Downloading cover art…");
-        const img = await fetchImageSmart(artUrl);
-        if (img && img.size > 1000) {
-          await ff.writeFile("cover.jpg", new Uint8Array(await img.arrayBuffer()));
-          hasCover = true;
-        }
-      } catch {}
+  try {
+    setStatus("⚡ Loading FFmpeg.wasm (same-origin Blob worker) — full libav* stack…");
+    const ff = await loadFFmpeg();
+    setStatus(`✅ Loaded: ${Object.keys(ffmpegVersions || {}).filter(k => FFMPEG_LIBS.includes(k)).length}/7 libraries`);
+    let hasCover = false;
+    if (opts.embedArt && (opts.format === "mp3" || opts.format === "m4a")) {
+      const artUrl = resolveTrackGifArt(s);
+      if (artUrl) {
+        try { setStatus("🖼️ Downloading cover art…"); const img = await fetchImageSmart(artUrl); if (img && img.size > 1000) { await ff.writeFile("cover.jpg", new Uint8Array(await img.arrayBuffer())); hasCover = true; } } catch {}
+      }
     }
+    const fetchSecs = opts.duration + opts.trimStart + 15;
+    setStatus(`📡 Fetching ${fetchSecs}s of audio…`);
+    const { blob, via } = await fetchStreamSmart(pickStationUrl(s), fetchSecs, opts.bitrate);
+    if (blob.size < 2000) throw new Error("Fetched stream too small");
+    setStatus(`📡 Fetched ${(blob.size / 1024 / 1024).toFixed(2)} MB via ${via}`);
+    await ff.writeFile("input.bin", new Uint8Array(await blob.arrayBuffer()));
+    const args = buildFFmpegArgs(opts, hasCover), enc = ENCODERS[opts.format], outName = `output.${enc.ext}`;
+    setStatus(`🔧 Encoding → ${opts.format.toUpperCase()} (${enc.lossy ? opts.bitrate + "k · " : ""}${opts.sampleRate}Hz · ${opts.channels === 1 ? "mono" : "stereo"})…`);
+    setProgress(0); _progressCallback = (p) => setProgress(Math.max(0, Math.min(1, p)));
+    try { await ff.exec(args); } finally { _progressCallback = null; }
+    const data = await ff.readFile(outName);
+    try { await ff.deleteFile("input.bin"); await ff.deleteFile("cover.jpg"); await ff.deleteFile(outName); } catch {}
+    if (!data || data.length < 1000) throw new Error("FFmpeg produced empty output");
+    return { blob: new Blob([data.buffer], { type: enc.mime }), ext: enc.ext, fallback: false };
+  } catch (wasmErr) {
+    logFFmpeg("stderr", `Falling back to MediaRecorder capture: ${wasmErr?.message || wasmErr}`);
+    setStatus("⚠️ Worker/WASM blocked on this origin — recording live WebM instead…");
+    const secs = Math.min(opts.duration || 30, 120);
+    const blob = await recordWithMediaRecorder(s, secs, setStatus);
+    setProgress(1);
+    return { blob, ext: "webm", fallback: true };
   }
-  const fetchSecs = opts.duration + opts.trimStart + 15;
-  setStatus(`📡 Fetching ${fetchSecs}s of audio…`);
-  const { blob, via } = await fetchStreamSmart(pickStationUrl(s), fetchSecs, opts.bitrate);
-  if (blob.size < 2000) throw new Error("Fetched stream too small");
-  setStatus(`📡 Fetched ${(blob.size / 1024 / 1024).toFixed(2)} MB via ${via}`);
-  await ff.writeFile("input.bin", new Uint8Array(await blob.arrayBuffer()));
-  const args = buildFFmpegArgs(opts, hasCover);
-  const enc = ENCODERS[opts.format];
-  const outName = `output.${enc.ext}`;
-  setStatus(`🔧 Encoding → ${opts.format.toUpperCase()} (${enc.lossy ? opts.bitrate + "k · " : ""}${opts.sampleRate}Hz · ${opts.channels === 1 ? "mono" : "stereo"})…`);
-  setProgress(0);
-  _progressCallback = (p) => setProgress(Math.max(0, Math.min(1, p)));
-  try { await ff.exec(args); } finally { _progressCallback = null; }
-  const data = await ff.readFile(outName);
-  try { await ff.deleteFile("input.bin"); } catch {}
-  try { await ff.deleteFile("cover.jpg"); } catch {}
-  try { await ff.deleteFile(outName); } catch {}
-  if (!data || data.length < 1000) throw new Error("FFmpeg produced empty output");
-  return { blob: new Blob([data.buffer], { type: enc.mime }), ext: enc.ext };
 }
 function buildCliCommand(s, opts) {
-  const url = pickStationUrl(s);
-  const enc = ENCODERS[opts.format];
-  const parts = ["ffmpeg", "-i", `"${url}"`];
+  const url = pickStationUrl(s), enc = ENCODERS[opts.format], parts = ["ffmpeg", "-i", `"${url}"`];
   if (opts.trimStart > 0) parts.push("-ss", String(opts.trimStart));
   if (opts.duration > 0) parts.push("-t", String(opts.duration));
   const chain = FILTER_PRESETS[opts.filter]?.chain;
@@ -1948,41 +2014,30 @@ function buildCliCommand(s, opts) {
   parts.push("-c:a", enc.codec);
   if (enc.lossy && opts.format !== "flac" && opts.format !== "wav") parts.push("-b:a", `${opts.bitrate}k`);
   if (opts.format === "flac") parts.push("-compression_level", "8");
-  parts.push("-ar", String(opts.sampleRate), "-ac", String(opts.channels));
-  parts.push("-f", enc.fmt);
-  parts.push(`"${sanitizeName(s.name)}.${enc.ext}"`);
+  parts.push("-ar", String(opts.sampleRate), "-ac", String(opts.channels), "-f", enc.fmt, `"${sanitizeName(s.name)}.${enc.ext}"`);
   return parts.join(" ");
 }
 async function recordWithMediaRecorder(s, seconds, setStatus) {
-  const url = pickStationUrl(s);
-  setStatus(`🎙️ Quick recording ${seconds}s from stream…`);
-  const recAudio = new Audio();
-  recAudio.crossOrigin = "anonymous";
-  recAudio.src = url;
+  const url = pickStationUrl(s); setStatus(`🎙️ Quick recording ${seconds}s from stream…`);
+  const recAudio = new Audio(); recAudio.crossOrigin = "anonymous"; recAudio.src = url;
   try { await recAudio.play(); } catch (e) { throw new Error("Could not start stream: " + e.message); }
   const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const src = ctx.createMediaElementSource(recAudio);
-  const dest = ctx.createMediaStreamDestination();
+  const src = ctx.createMediaElementSource(recAudio), dest = ctx.createMediaStreamDestination();
   src.connect(dest);
   const mime = MediaRecorder.isTypeSupported("audio/webm;codecs=opus") ? "audio/webm;codecs=opus" : "audio/webm";
-  const rec = new MediaRecorder(dest.stream, { mimeType: mime });
-  const chunks = [];
+  const rec = new MediaRecorder(dest.stream, { mimeType: mime }); const chunks = [];
   rec.ondataavailable = (e) => { if (e.data && e.data.size) chunks.push(e.data); };
-  rec.start();
-  const start = Date.now();
+  rec.start(); const start = Date.now();
   const tick = setInterval(() => { setStatus(`🎙️ Quick recording… ${Math.round((Date.now()-start)/1000)}s / ${seconds}s`); }, 500);
   await new Promise(r => setTimeout(r, seconds * 1000));
-  clearInterval(tick);
-  rec.stop();
-  await new Promise(r => { rec.onstop = r; });
-  try { recAudio.pause(); } catch {}
-  try { await ctx.close(); } catch {}
+  clearInterval(tick); rec.stop(); await new Promise(r => { rec.onstop = r; });
+  try { recAudio.pause(); await ctx.close(); } catch {}
   const blob = new Blob(chunks, { type: "audio/webm" });
   if (blob.size < 2000) throw new Error("Recording empty — stream may block CORS");
   return blob;
 }
 
-/* ======================= load states ======================= */
+/* ======================= load states + auto infinite scroll ======================= */
 function buildSearchParams(offset) {
   const p = { limit: PAGE, offset, hidebroken: true, order: state.order, reverse: state.order === "name" ? false : true };
   if (state.query) p.name = state.query;
@@ -1995,16 +2050,9 @@ function buildSearchParams(offset) {
 }
 function skeletons(n = 12) { $("#grid").innerHTML = Array.from({length:n}, () => '<div class="skeleton"></div>').join(""); }
 function showEmpty(title, sub) { $("#grid").innerHTML = `<div class="empty"><b>${esc(title)}</b>${esc(sub||"")}</div>`; }
-
-/* Reset the "load more" UI to its idle state */
 function resetMoreUI() {
   const btn = $("#more");
-  if (btn) {
-    btn.classList.remove("loading");
-    btn.disabled = false;
-    const lbl = $("#more-label");
-    if (lbl) lbl.textContent = "Load more";
-  }
+  if (btn) { btn.classList.remove("loading"); btn.disabled = false; const lbl = $("#more-label"); if (lbl) lbl.textContent = "Load more"; }
   const loader = $("#more-loader");
   if (loader) loader.classList.remove("show");
 }
@@ -2013,17 +2061,13 @@ async function load(reset = true) {
   if (abortCtl) abortCtl.abort();
   abortCtl = new AbortController();
   const signal = abortCtl.signal;
-  /* Any new load cancels any in-flight load-more */
   loadMoreInFlight = false;
   resetMoreUI();
-  if (reset) { state.offset = 0; state.items = []; renderedIds.clear(); }
+  if (reset) { state.offset = 0; state.topOffset = 0; state.hasMoreTop = true; state.items = []; renderedIds.clear(); }
   const view = state.view;
 
   if (view === "data") { loadDataView(); return; }
-
-  $("#grid").hidden = false;
-  $("#data-panel").hidden = true;
-
+  $("#grid").hidden = false; $("#data-panel").hidden = true;
   if (view === "countries") return loadCountriesView();
 
   if (view === "favorites" || view === "recent") {
@@ -2033,30 +2077,33 @@ async function load(reset = true) {
     $("#count").textContent = list.length ? `${list.length} station${list.length === 1 ? "" : "s"}` : "";
     $("#more-wrap").hidden = true;
     if (!list.length) {
-      showEmpty(view === "favorites" ? "No favorites yet" : "Nothing played yet",
-        view === "favorites" ? "Tap the ♥ on any station to save it here." : "Stations you play will appear here.");
+      showEmpty(view === "favorites" ? "No favorites yet" : "Nothing played yet", view === "favorites" ? "Tap the ♥ on any station to save it here." : "Stations you play will appear here.");
       return;
     }
     renderStations(state.items);
     return;
   }
   if (view === "ai") return;
+
   state.loading = true;
   if (reset) skeletons();
   try {
-    let list;
     if (view === "top" && reset) {
-      list = await apiRetry("/json/stations/topclick/100", { hidebroken: true }, signal);
-      state.items = list;
+      const list = await apiRetry("/json/stations/topclick/" + TOP_PAGE, { hidebroken: true }, signal);
+      const arr = Array.isArray(list) ? list : [];
+      state.items = arr;
+      state.topOffset = arr.length;
+      state.hasMoreTop = arr.length >= TOP_PAGE;
       $("#title").textContent = "Top stations";
-      $("#count").textContent = `${list.length} stations by popularity`;
-      $("#more-wrap").hidden = true;
-      renderStations(list);
+      $("#count").textContent = `${arr.length} stations by popularity${state.hasMoreTop ? " · scroll for more" : ""}`;
+      $("#more-wrap").hidden = !state.hasMoreTop;
+      renderStations(arr);
       return;
     }
-    list = await apiRetry("/json/stations/search", buildSearchParams(state.offset), signal);
-    state.items = reset ? list : state.items.concat(list);
-    state.offset += PAGE;
+    const list = await apiRetry("/json/stations/search", buildSearchParams(state.offset), signal);
+    const arr = Array.isArray(list) ? list : [];
+    state.items = reset ? arr : state.items.concat(arr);
+    state.offset += arr.length;
     $("#title").textContent = state.query ? `Results for “${state.query}”` : "Search results";
     $("#count").textContent = `${state.items.length} shown${state.lastVia === "jina" ? " · 🛰️ jina" : ""}`;
     if (!state.items.length) {
@@ -2064,76 +2111,79 @@ async function load(reset = true) {
       $("#more-wrap").hidden = true;
     } else {
       renderStations(state.items);
-      $("#more-wrap").hidden = list.length < PAGE;
+      $("#more-wrap").hidden = arr.length < PAGE;
     }
   } catch (e) {
     if (e && e.name === "AbortError") return;
-    console.error(e);
     showEmpty("Couldn't reach the radio directory", "Try enabling r.jina.ai proxy in filters.");
     $("#more-wrap").hidden = true;
   } finally { state.loading = false; }
 }
 
-/* ==================================================================
-   LOAD MORE — animated progress circle for incremental fetches
-   ================================================================== */
 async function loadMore() {
-  /* Guards: don't run twice, don't run while another load is in flight,
-     only run for the search view (the only view that paginates). */
-  if (loadMoreInFlight) return;
-  if (state.loading) return;
-  if (state.view !== "search") return;
+  if (loadMoreInFlight || state.loading) return;
+  if (state.view !== "search" && state.view !== "top") return;
   if (!state.items.length) return;
+  if (state.view === "top" && !state.hasMoreTop) return;
 
   loadMoreInFlight = true;
   state.loading = true;
-
-  /* Always use a fresh abort controller — the previous one may have
-     been aborted by a filter change or a fresh load(). */
   if (abortCtl) { try { abortCtl.abort(); } catch {} }
   abortCtl = new AbortController();
   const signal = abortCtl.signal;
 
-  const moreBtn = $("#more");
-  const moreWrap = $("#more-wrap");
-  const loader = $("#more-loader");
-  const loaderText = $("#more-loader-text");
-  const moreLabel = $("#more-label");
-
+  const moreBtn = $("#more"), moreWrap = $("#more-wrap"), loader = $("#more-loader"), loaderText = $("#more-loader-text"), moreLabel = $("#more-label");
   if (moreBtn) { moreBtn.classList.add("loading"); moreBtn.disabled = true; }
   if (moreLabel) moreLabel.textContent = "Loading…";
   if (loader) loader.classList.add("show");
-  if (loaderText) loaderText.innerHTML = `Loading <b>${PAGE}</b> more stations…`;
 
   try {
-    const list = await apiRetry("/json/stations/search", buildSearchParams(state.offset), signal);
+    let list;
+    if (state.view === "top") {
+      if (loaderText) loaderText.innerHTML = `Loading <b>${PAGE}</b> more top stations…`;
+      list = await apiRetry("/json/stations/search", {
+        limit: PAGE,
+        offset: state.topOffset,
+        hidebroken: true,
+        order: "clickcount",
+        reverse: true
+      }, signal);
+    } else {
+      if (loaderText) loaderText.innerHTML = `Loading <b>${PAGE}</b> more stations…`;
+      list = await apiRetry("/json/stations/search", buildSearchParams(state.offset), signal);
+    }
     if (!Array.isArray(list)) throw new Error("Invalid API response");
 
     if (list.length === 0) {
+      if (state.view === "top") state.hasMoreTop = false;
       if (loaderText) loaderText.textContent = "No more stations to load.";
       if (moreWrap) moreWrap.hidden = true;
       return;
     }
 
     state.items = state.items.concat(list);
-    state.offset += list.length;
+    if (state.view === "top") state.topOffset += list.length;
+    else state.offset += list.length;
 
-    const fresh = list.filter(s => s.stationuuid && !renderedIds.has(s.stationuuid));
+    const fresh = list.filter(s => s && s.stationuuid && !renderedIds.has(s.stationuuid));
     fresh.forEach(s => { byId.set(s.stationuuid, s); renderedIds.add(s.stationuuid); });
 
     const grid = $("#grid");
-    const empty = grid.querySelector(".empty");
-    if (empty) empty.remove();
+    const empty = grid.querySelector(".empty"); if (empty) empty.remove();
     if (fresh.length) grid.insertAdjacentHTML("beforeend", fresh.map(cardHTML).join(""));
 
-    $("#count").textContent = `${state.items.length} shown${state.lastVia === "jina" ? " · 🛰️ jina" : ""}`;
-    if (loaderText) loaderText.innerHTML = `✅ Loaded <b>${fresh.length}</b> more · total <b>${state.items.length}</b>`;
+    if (state.view === "top") {
+      $("#count").textContent = `${state.items.length} stations by popularity${list.length < PAGE ? "" : " · scroll for more"}`;
+      if (list.length < PAGE) state.hasMoreTop = false;
+      if (moreWrap) moreWrap.hidden = !state.hasMoreTop;
+    } else {
+      $("#count").textContent = `${state.items.length} shown${state.lastVia === "jina" ? " · 🛰️ jina" : ""}`;
+      if (moreWrap) moreWrap.hidden = list.length < PAGE;
+    }
 
-    /* Show button again if the API returned a full page */
-    if (moreWrap) moreWrap.hidden = list.length < PAGE;
+    if (loaderText) loaderText.innerHTML = `✅ Loaded <b>${fresh.length}</b> more · total <b>${state.items.length}</b>`;
   } catch (err) {
-    if (err.name === "AbortError") return;
-    console.error("[loadMore]", err);
+    if (err && err.name === "AbortError") return;
     if (loaderText) loaderText.textContent = "⚠️ Couldn't load more — try again.";
     if (moreWrap) moreWrap.hidden = false;
   } finally {
@@ -2145,38 +2195,41 @@ async function loadMore() {
   }
 }
 
+(function initAutoInfiniteScroll() {
+  const wrap = $("#more-wrap");
+  if (!wrap) return;
+  const canAutoLoad = () => !wrap.hidden && !loadMoreInFlight && !state.loading && (state.view === "search" || state.view === "top");
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting && canAutoLoad()) loadMore();
+      }
+    }, { rootMargin: "280px 0px", threshold: 0.01 });
+    io.observe(wrap);
+  }
+  window.addEventListener("scroll", () => {
+    if (!canAutoLoad()) return;
+    const rect = wrap.getBoundingClientRect();
+    if (rect.top <= window.innerHeight + 280) loadMore();
+  }, { passive: true });
+})();
+
 async function loadCountriesView() {
-  $("#title").textContent = "Browse by country";
-  $("#more-wrap").hidden = true;
-  $("#count").textContent = "loading…";
-  if (!cachedCountries.length) {
-    skeletons(15);
-    await loadAllCountries();
-  }
-  if (!cachedCountries.length) {
-    showEmpty("Couldn't load countries", "Try again or enable jina proxy.");
-    return;
-  }
+  $("#title").textContent = "Browse by country"; $("#more-wrap").hidden = true; $("#count").textContent = "loading…";
+  if (!cachedCountries.length) { skeletons(15); await loadAllCountries(); }
+  if (!cachedCountries.length) { showEmpty("Couldn't load countries", "Try again or enable jina proxy."); return; }
   $("#count").textContent = `${cachedCountries.length} countries · ${cachedCountries.reduce((a,c)=>a+(c.stationcount||0),0).toLocaleString()} stations total`;
-  const grid = $("#grid");
-  grid.innerHTML = cachedCountries.map(c => {
-    const flag = countryFlagEmoji(c.iso_3166_1);
-    const count = (c.stationcount || 0).toLocaleString();
-    return `
-      <article class="card country-card" data-country="${esc(c.iso_3166_1)}" data-name="${esc(c.name)}" tabindex="0" role="button" aria-label="Browse ${esc(c.name)}">
-        <div class="logo"><span style="position:static">${flag}</span></div>
-        <div class="meta">
-          <h3>${esc(c.name)}</h3>
-          <div class="sub">${count} stations</div>
-        </div>
-        <div class="fav" style="pointer-events:none"><i class="fa-solid fa-chevron-right"></i></div>
-      </article>`;
-  }).join("");
+  $("#grid").innerHTML = cachedCountries.map(c => `
+    <article class="card country-card" data-country="${esc(c.iso_3166_1)}" data-name="${esc(c.name)}" tabindex="0" role="button" aria-label="Browse ${esc(c.name)}">
+      <div class="logo"><span style="position:static">${countryFlagEmoji(c.iso_3166_1)}</span></div>
+      <div class="meta"><h3>${esc(c.name)}</h3><div class="sub">${(c.stationcount || 0).toLocaleString()} stations</div></div>
+      <div class="fav" style="pointer-events:none"><i class="fa-solid fa-chevron-right"></i></div>
+    </article>`).join("");
 }
 
 async function loadAllStations() {
   const btn = $("#load-all"); btn.disabled = true;
-  const PAGE_SIZE = 1000; const all = []; let offset = 0;
+  const PAGE_SIZE = 1000, all = []; let offset = 0;
   toast("📥 Loading all stations — takes a minute…", 4000);
   while (all.length < API_MAX) {
     const viaTag = state.forceJina || state.lastVia === "jina" ? " (via jina)" : "";
@@ -2184,51 +2237,41 @@ async function loadAllStations() {
     try {
       const list = await apiRetry("/json/stations/search", { limit: PAGE_SIZE, offset, hidebroken: true, order: "clickcount", reverse: true });
       if (!list || !list.length) break;
-      all.push(...list); offset += PAGE_SIZE;
-      await cacheStations(list);
+      all.push(...list); offset += PAGE_SIZE; await cacheStations(list);
       if (list.length < PAGE_SIZE) break;
       await new Promise(r => setTimeout(r, state.lastVia === "jina" ? 500 : 120));
-    } catch (e) { console.error("load-all failed", offset, e); break; }
+    } catch { break; }
   }
-  btn.disabled = false;
-  btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Load all ~50k stations';
+  btn.disabled = false; btn.innerHTML = '<i class="fa-solid fa-cloud-arrow-down"></i> Load all ~50k stations';
   toast(`✅ Cached ${all.length.toLocaleString()} stations locally`);
   if (all.length) {
     state.items = all; state.view = "search";
     $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === "search")));
     $("#title").textContent = "All stations (local cache)";
     $("#count").textContent = `${all.length.toLocaleString()} stations loaded${state.lastVia === "jina" ? " · 🛰️ jina" : ""}`;
-    $("#more-wrap").hidden = true;
-    renderStations(all);
+    $("#more-wrap").hidden = true; renderStations(all);
   }
 }
 
 /* ======================= rendering ======================= */
 function cardHTML(s) {
-  const url = pickStationUrl(s);
-  const blocked = isHttpsBlocked(url);
+  const url = pickStationUrl(s), blocked = isHttpsBlocked(url);
   const hasLive = !!(s.stationuuid && liveUrlOverrides[s.stationuuid]) || !!liveUrlOverrides["name:" + (s.name||"").toLowerCase().trim()];
   const tags = String(s.tags || "").split(",").map(t => t.trim()).filter(Boolean).slice(0, 3);
   const initial = esc((s.name || "?").trim().charAt(0).toUpperCase());
   const fav = state.favorites.some(f => f.stationuuid === s.stationuuid);
   const playing = state.current && state.current.stationuuid === s.stationuuid;
-  const art = aiArt[s.stationuuid] || logoUrl(s.favicon);
+  const art = resolveTrackGifArt(s) || ART;
   const sub = [s.country || s.countrycode || "Unknown", s.codec || "", s.bitrate ? `${s.bitrate} kbps` : ""].filter(Boolean).join(" · ");
   const chips = tags.map(t => `<span class="chip">${esc(t)}</span>`).join("") +
     (aiArt[s.stationuuid] ? `<span class="chip ai">AI ART</span>` : "") +
-    (hasLive ? `<span class="chip live" title="Live URL synced from HEX-RADIO"><i class="fa-solid fa-bolt" style="margin-right:2px"></i>LIVE</span>` : "") +
+    (hasLive ? `<span class="chip live" title="Live URL synced from HEX - AI RADIO"><i class="fa-solid fa-bolt" style="margin-right:2px"></i>LIVE</span>` : "") +
     (blocked && !hasLive ? `<span class="chip warn" title="Plain HTTP stream may be blocked on HTTPS">HTTP</span>` : "");
   return `
     <article class="card${playing ? " playing" : ""}" data-id="${esc(s.stationuuid)}" tabindex="0" role="button" aria-label="Play ${esc(s.name)}">
-      <div class="logo"><span>${initial}</span>${art ? `<img alt="" loading="lazy" decoding="async" src="${esc(art)}" onerror="this.remove()">` : ""}</div>
-      <div class="meta">
-        <h3>${esc(s.name || "Unnamed station")}</h3>
-        <div class="sub">${esc(sub)}</div>
-        ${chips ? `<div class="chips">${chips}</div>` : ""}
-      </div>
-      <button class="fav${fav ? " on" : ""}" data-fav="${esc(s.stationuuid)}" title="Favorite" aria-label="Toggle favorite" aria-pressed="${fav}">
-        <i class="fa-${fav ? "solid" : "regular"} fa-heart"></i>
-      </button>
+      <div class="logo"><span>${initial}</span><img alt="" loading="lazy" decoding="async" src="${esc(art)}" onerror="if(this.dataset.fb){this.remove()}else{this.dataset.fb='1';this.src='${esc(ART)}'}"></div>
+      <div class="meta"><h3>${esc(s.name || "Unnamed station")}</h3><div class="sub">${esc(sub)}</div>${chips ? `<div class="chips">${chips}</div>` : ""}</div>
+      <button class="fav${fav ? " on" : ""}" data-fav="${esc(s.stationuuid)}" title="Favorite" aria-label="Toggle favorite" aria-pressed="${fav}"><i class="fa-${fav ? "solid" : "regular"} fa-heart"></i></button>
     </article>`;
 }
 function renderStations(list) {
@@ -2243,85 +2286,158 @@ function refreshCardStates() {
     const fb = $(".fav", el);
     if (fb) {
       const on = state.favorites.some(f => f.stationuuid === id);
-      fb.classList.toggle("on", on);
-      fb.setAttribute("aria-pressed", String(on));
-      const i = fb.querySelector("i");
-      if (i) i.className = `fa-${on ? "solid" : "regular"} fa-heart`;
+      fb.classList.toggle("on", on); fb.setAttribute("aria-pressed", String(on));
+      const i = fb.querySelector("i"); if (i) i.className = `fa-${on ? "solid" : "regular"} fa-heart`;
     }
   });
 }
 
-/* ======================= player ======================= */
+/* ======================= AUDIO + MEDIA SESSION + NOTIFICATIONS ======================= */
 const audio = $("#audio");
-let isPlaying = false;
+let isPlaying = false, stallTimer = null, reconnectAttempts = 0;
+const MAX_RECONNECT_ATTEMPTS = 3;
+function clearStallWatchdog() { if (stallTimer) { clearTimeout(stallTimer); stallTimer = null; } }
+function armStallWatchdog() {
+  clearStallWatchdog();
+  if (!state.current || audio.paused) return;
+  stallTimer = setTimeout(() => {
+    if (!state.current || audio.paused || !isPlaying || reconnectAttempts >= MAX_RECONNECT_ATTEMPTS) return;
+    reconnectAttempts++;
+    const url = pickStationUrl(state.current); if (!url) return;
+    try { audio.src = url + (url.includes("?") ? "&" : "?") + "_hx=" + Date.now(); audio.load(); audio.play().catch(() => {}); } catch {}
+  }, 6500);
+}
+function gifFor(track) { return resolveTrackGifArt(track) || ART; }
+function formatDescFor(track) {
+  if (!track) return "HD Live Stream";
+  const parts = [];
+  if (track.codec) parts.push(String(track.codec).toUpperCase());
+  if (track.bitrate) parts.push(`${track.bitrate} kbps HD`);
+  if (track.country) parts.push(track.country);
+  return parts.length ? parts.join(" · ") : "HD Live Stream";
+}
+function buildArtworkList(track) {
+  const art = gifFor(track), list = [];
+  if (art) {
+    const isGif = /\.gif(\?|$)/i.test(art), mime = isGif ? "image/gif" : "image/png";
+    list.push({ src: art, sizes: "96x96", type: mime }, { src: art, sizes: "128x128", type: mime }, { src: art, sizes: "256x256", type: mime }, { src: art, sizes: "512x512", type: mime });
+  }
+  if (art !== ART) list.push({ src: ART, sizes: "512x512", type: "image/gif" });
+  return list;
+}
+function nextStation(dir) {
+  const pool = state.items && state.items.length ? state.items : (state.recent.length ? state.recent : state.favorites);
+  if (!pool || !pool.length) return;
+  const curId = state.current && state.current.stationuuid;
+  const idx = curId ? pool.findIndex(s => s.stationuuid === curId) : -1;
+  const nextIdx = idx < 0 ? 0 : (idx + dir + pool.length) % pool.length;
+  if (pool[nextIdx]) playStation(pool[nextIdx]);
+}
+var mediaSessionReady = false;
+function initMediaSession() {
+  if (!('mediaSession' in navigator) || mediaSessionReady) return;
+  mediaSessionReady = true;
+  try {
+    navigator.mediaSession.setActionHandler('play', () => audio.play().catch(() => {}));
+    navigator.mediaSession.setActionHandler('pause', () => audio.pause());
+    navigator.mediaSession.setActionHandler('stop', () => { stopPlayback(); try { navigator.mediaSession.playbackState = 'none'; } catch {} });
+    navigator.mediaSession.setActionHandler('previoustrack', () => nextStation(-1));
+    navigator.mediaSession.setActionHandler('nexttrack', () => nextStation(1));
+    navigator.mediaSession.setActionHandler('seekbackward', (d) => { if (!isFinite(audio.duration) || isNaN(audio.duration)) return; try { audio.currentTime = Math.max(0, audio.currentTime - ((d && d.seekOffset) || 10)); } catch {} });
+    navigator.mediaSession.setActionHandler('seekforward', (d) => { if (!isFinite(audio.duration) || isNaN(audio.duration)) return; try { audio.currentTime = Math.min(audio.duration, audio.currentTime + ((d && d.seekOffset) || 10)); } catch {} });
+    navigator.mediaSession.setActionHandler('seekto', (d) => { if (d && d.seekTime != null) { try { audio.currentTime = d.seekTime; } catch {} } });
+  } catch {}
+}
+function updateMediaSession(track) {
+  if (!('mediaSession' in navigator) || !track) return;
+  try {
+    initMediaSession();
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: track.name || 'HEX - AI RADIO',
+      artist: track.country ? (track.country + ' · HEX - AI RADIO') : 'HEX - AI RADIO',
+      album: formatDescFor(track),
+      artwork: buildArtworkList(track)
+    });
+    try { navigator.mediaSession.playbackState = state.playing ? 'playing' : 'paused'; } catch {}
+    const live = !isFinite(audio.duration) || isNaN(audio.duration) || audio.duration === 0;
+    if (!live && audio.duration > 0 && typeof navigator.mediaSession.setPositionState === 'function') {
+      try { navigator.mediaSession.setPositionState({ duration: audio.duration, playbackRate: audio.playbackRate || 1, position: Math.min(audio.currentTime || 0, audio.duration) }); } catch {}
+    }
+  } catch {}
+}
+function setMediaSessionPlaybackState(s) { if ('mediaSession' in navigator) { try { navigator.mediaSession.playbackState = s; } catch {} } }
+function showMusicNotification(track) {
+  try {
+    if (!('Notification' in window) || Notification.permission === 'denied') return;
+    if (Notification.permission === 'granted') {
+      const gifArt = gifFor(track), trackId = track.stationuuid || track.id;
+      const n = new Notification(track.name || 'Now Playing', {
+        body: `🎵 ${track.formatDesc || formatDescFor(track)} · ${track.format ? track.format.toUpperCase() : (track.codec || 'LIVE')}`,
+        icon: gifArt || NOTIF_ICON, badge: NOTIF_ICON, image: gifArt || undefined,
+        tag: 'hex-music-playing', renotify: true, silent: false, vibrate: [200, 100, 200], requireInteraction: false,
+        data: { trackId, trackName: track.name, gif: gifArt, stream: pickStationUrl(track) }
+      });
+      n.onclick = () => { try { window.focus(); n.close(); } catch {} };
+      setTimeout(() => { try { n.close(); } catch {} }, 6000);
+    } else if (Notification.permission === 'default') {
+      Notification.requestPermission().then(perm => { if (perm === 'granted') showMusicNotification(track); });
+    }
+  } catch {}
+}
+function publishNowPlaying(track) {
+  if (!track) return;
+  const trackId = track.stationuuid || track.id;
+  updateMediaSession(track);
+  if (state.lastNotifiedId !== trackId) { state.lastNotifiedId = trackId; showMusicNotification(track); }
+  try { document.title = '▶ ' + track.name + ' — HEX - AI RADIO'; } catch {}
+}
 function setPlayIcon(playing) {
-  const btn = $("#p-play");
-  if (!btn) return;
+  const btn = $("#p-play"); if (!btn) return;
   btn.innerHTML = playing ? '<i class="fa-solid fa-pause"></i>' : '<i class="fa-solid fa-play"></i>';
   btn.setAttribute("aria-label", playing ? "Pause" : "Play");
   $("#eq").classList.toggle("on", playing);
-}
-function updateMediaSession(s) {
-  if (!("mediaSession" in navigator)) return;
-  try {
-    const art = aiArt[s.stationuuid] || logoUrl(s.favicon);
-    navigator.mediaSession.metadata = new MediaMetadata({
-      title: s.name || "Radio",
-      artist: [s.country, s.codec].filter(Boolean).join(" · ") || "Live radio",
-      album: "HEX AI-RADIO",
-      artwork: art ? [{ src: art, sizes: "512x512", type: "image/jpeg" }] : [],
-    });
-    navigator.mediaSession.setActionHandler("play", () => audio.play().catch(()=>{}));
-    navigator.mediaSession.setActionHandler("pause", () => audio.pause());
-    navigator.mediaSession.setActionHandler("stop", () => stopPlayback());
-  } catch {}
 }
 function playStation(s) {
   if (!s) return;
   const url = pickStationUrl(s);
   if (!url) { toast("This station has no stream URL."); return; }
-  state.current = s;
+  clearStallWatchdog(); reconnectAttempts = 0; state.current = s;
   $("#player").classList.add("show");
   $("#p-title").textContent = s.name || "Unnamed station";
-  $("#p-sub").textContent = [s.country, s.codec, s.bitrate ? s.bitrate + " kbps" : ""].filter(Boolean).join(" · ") || "Live";
+  $("#p-sub").textContent = [s.country, s.codec, s.bitrate ? s.bitrate + " kbps HD" : "HD Live"].filter(Boolean).join(" · ") || "HD Live";
   updatePlayerArt(s);
   if (isHttpsBlocked(url)) toast("This stream is plain HTTP — may be blocked on HTTPS.", 5000);
-  audio.src = url; audio.load();
-  audio.play().then(() => { isPlaying = true; setPlayIcon(true); })
-    .catch(err => {
-      isPlaying = false; setPlayIcon(false);
-      if (err && err.name === "NotAllowedError") toast("Tap play to start audio.");
-      else toast("Couldn't play this stream. The station may be offline.");
-    });
-  updateMediaSession(s);
-  addRecent(s);
-  refreshCardStates();
-  updatePlayerFav();
+  audio.pause(); audio.src = url; audio.load();
+  audio.play().then(() => {
+    isPlaying = true; state.playing = true; setPlayIcon(true); setMediaSessionPlaybackState("playing"); publishNowPlaying(s);
+  }).catch(err => {
+    isPlaying = false; state.playing = false; setPlayIcon(false); setMediaSessionPlaybackState("paused");
+    toast(err && err.name === "NotAllowedError" ? "Tap play to start audio." : "Couldn't play this stream. The station may be offline.");
+  });
+  updateMediaSession(s); addRecent(s); refreshCardStates(); updatePlayerFav();
 }
 function stopPlayback() {
-  audio.pause(); audio.removeAttribute("src"); audio.load();
-  isPlaying = false; setPlayIcon(false);
-  $("#player").classList.remove("show");
-  state.current = null;
-  refreshCardStates();
+  clearStallWatchdog(); reconnectAttempts = 0; audio.pause(); audio.removeAttribute("src"); audio.load();
+  isPlaying = false; state.playing = false; state.lastNotifiedId = null;
+  setPlayIcon(false); setMediaSessionPlaybackState("none"); $("#player").classList.remove("show");
+  state.current = null; try { document.title = "HEX - AI RADIO Browser"; } catch {} refreshCardStates();
 }
 function togglePlay() {
   if (!state.current) return;
-  if (audio.paused) audio.play().then(() => { isPlaying = true; setPlayIcon(true); }).catch(() => toast("Couldn't resume."));
-  else audio.pause();
+  if (audio.paused) {
+    audio.play().then(() => { isPlaying = true; state.playing = true; setPlayIcon(true); setMediaSessionPlaybackState("playing"); publishNowPlaying(state.current); }).catch(() => toast("Couldn't resume."));
+  } else audio.pause();
 }
 function updatePlayerFav() {
   const on = !!state.current && state.favorites.some(f => f.stationuuid === state.current.stationuuid);
-  const btn = $("#p-fav");
-  btn.style.color = on ? "var(--danger)" : "";
-  btn.innerHTML = `<i class="fa-${on ? "solid" : "regular"} fa-heart"></i>`;
-  btn.setAttribute("aria-pressed", String(on));
+  const btn = $("#p-fav"); btn.style.color = on ? "var(--danger)" : "";
+  btn.innerHTML = `<i class="fa-${on ? "solid" : "regular"} fa-heart"></i>`; btn.setAttribute("aria-pressed", String(on));
 }
 
 /* ======================= favorites / recent ======================= */
 const trim = (s) => ({
   stationuuid:s.stationuuid, name:s.name, url:s.url, url_resolved:s.url_resolved,
-  favicon:s.favicon, country:s.country, countrycode:s.countrycode,
+  favicon:s.favicon || ART, country:s.country, countrycode:s.countrycode,
   tags:s.tags, codec:s.codec, bitrate:s.bitrate, homepage:s.homepage,
 });
 function toggleFavorite(id) {
@@ -2330,8 +2446,7 @@ function toggleFavorite(id) {
   const i = state.favorites.findIndex(f => f.stationuuid === id);
   if (i >= 0) { state.favorites.splice(i, 1); toast("Removed from favorites"); }
   else { state.favorites.unshift(trim(s)); toast("Added to favorites ♥"); }
-  saveLS(LS.fav, state.favorites);
-  refreshCardStates(); updatePlayerFav();
+  saveLS(LS.fav, state.favorites); refreshCardStates(); updatePlayerFav();
   if (state.view === "favorites") load();
 }
 function addRecent(s) {
@@ -2345,19 +2460,12 @@ function addRecent(s) {
 /* ======================= filters ======================= */
 let filtersLoaded = false;
 async function loadFilterOptions() {
-  if (filtersLoaded) return;
-  filtersLoaded = true;
+  if (filtersLoaded) return; filtersLoaded = true;
   try {
     await loadAllCountries();
     const tags = await apiRetry("/json/tags", { order: "stationcount", reverse: true, limit: 120 }).catch(() => []);
     const tSel = $("#f-tag");
-    (Array.isArray(tags) ? tags : []).forEach(t => {
-      if (!t || !t.name) return;
-      const o = document.createElement("option");
-      o.value = t.name;
-      o.textContent = `${t.name} (${t.stationcount})`;
-      tSel.appendChild(o);
-    });
+    (Array.isArray(tags) ? tags : []).forEach(t => { if (t && t.name) { const o = document.createElement("option"); o.value = t.name; o.textContent = `${t.name} (${t.stationcount})`; tSel.appendChild(o); } });
   } catch {}
 }
 
@@ -2368,89 +2476,60 @@ function renderModelPills() {
   ).join("");
 }
 $("#ai-models").addEventListener("click", (e) => {
-  const pill = e.target.closest("[data-model]");
-  if (!pill) return;
-  state.aiModel = pill.dataset.model;
-  saveLS(LS.model, state.aiModel);
-  renderModelPills();
+  const pill = e.target.closest("[data-model]"); if (!pill) return;
+  state.aiModel = pill.dataset.model; saveLS(LS.model, state.aiModel); renderModelPills();
   setAIStatus(AI_PHASES.IDLE, `Model: ${AI_MODELS.find(m => m.id === state.aiModel)?.label}. Describe your mood.`, { progress: 0 });
 });
 
 /* ======================= export modal ======================= */
 const dlModal = $("#dl-modal");
 function buildFilterOptionsSelect() {
-  const sel = $("#ff-filter");
-  sel.innerHTML = Object.entries(FILTER_PRESETS).map(([k, v]) =>
-    `<option value="${esc(k)}">${esc(v.label)}</option>`
-  ).join("");
+  $("#ff-filter").innerHTML = Object.entries(FILTER_PRESETS).map(([k, v]) => `<option value="${esc(k)}">${esc(v.label)}</option>`).join("");
 }
 function readExportOpts() {
   return {
-    format: $("#ff-format").value,
-    bitrate: parseInt($("#ff-bitrate").value, 10) || 192,
-    sampleRate: parseInt($("#ff-sr").value, 10) || 44100,
-    channels: parseInt($("#ff-ch").value, 10) || 2,
-    filter: $("#ff-filter").value,
-    duration: Math.max(5, Math.min(1800, parseInt($("#ff-duration").value, 10) || 60)),
-    trimStart: Math.max(0, Math.min(300, parseInt($("#ff-trim").value, 10) || 0)),
-    embedArt: $("#ff-art").checked,
+    format: $("#ff-format").value, bitrate: parseInt($("#ff-bitrate").value, 10) || 192,
+    sampleRate: parseInt($("#ff-sr").value, 10) || 44100, channels: parseInt($("#ff-ch").value, 10) || 2,
+    filter: $("#ff-filter").value, duration: Math.max(5, Math.min(1800, parseInt($("#ff-duration").value, 10) || 60)),
+    trimStart: Math.max(0, Math.min(300, parseInt($("#ff-trim").value, 10) || 0)), embedArt: $("#ff-art").checked,
   };
 }
 function openExportModal() {
   if (!state.current) return;
   $("#dl-name").textContent = state.current.name || "station";
   $("#dl-status").textContent = ""; $("#dl-status").className = "dl-status";
-  $("#ff-progress-wrap").hidden = true;
-  $("#ff-progress-inner").style.width = "0%";
-  $("#ff-progress-text").textContent = "0%";
-  renderLibVersions();
-  dlModal.hidden = false;
+  $("#ff-progress-wrap").hidden = true; $("#ff-progress-inner").style.width = "0%"; $("#ff-progress-text").textContent = "0%";
+  renderLibVersions(); dlModal.hidden = false;
 }
 function closeExportModal() { dlModal.hidden = true; }
 $("#dl-cmd").addEventListener("click", async () => {
   if (!state.current) return;
   const cmd = buildCliCommand(state.current, readExportOpts());
-  try { await navigator.clipboard.writeText(cmd); toast("📋 CLI command copied"); }
-  catch { prompt("Copy FFmpeg command:", cmd); }
+  try { await navigator.clipboard.writeText(cmd); toast("📋 CLI command copied"); } catch { prompt("Copy FFmpeg command:", cmd); }
 });
 $("#dl-quick").addEventListener("click", async () => {
   if (!state.current) return;
-  const opts = readExportOpts();
-  const status = $("#dl-status");
-  status.classList.add("show"); status.className = "dl-status show";
-  const setStatus = (msg) => { status.textContent = msg; };
+  const opts = readExportOpts(), status = $("#dl-status");
+  status.className = "dl-status show";
   try {
-    const blob = await recordWithMediaRecorder(state.current, opts.duration, setStatus);
+    const blob = await recordWithMediaRecorder(state.current, opts.duration, (msg) => { status.textContent = msg; });
     download(blob, `${sanitizeName(state.current.name)}-${opts.duration}s.webm`);
-    status.textContent = `✅ Quick record done: ${(blob.size/1024).toFixed(0)} KB (WebM)`;
-    status.className = "dl-status ok show";
-  } catch (err) {
-    status.textContent = "❌ " + err.message;
-    status.className = "dl-status err show";
-  }
+    status.textContent = `✅ Quick record done: ${(blob.size/1024).toFixed(0)} KB (WebM)`; status.className = "dl-status ok show";
+  } catch (err) { status.textContent = "❌ " + err.message; status.className = "dl-status err show"; }
 });
 $("#dl-encode").addEventListener("click", async () => {
   if (!state.current) return;
-  const opts = readExportOpts();
-  const status = $("#dl-status");
-  const progressWrap = $("#ff-progress-wrap");
-  const progressInner = $("#ff-progress-inner");
-  const progressText = $("#ff-progress-text");
-  const setStatus = (msg) => { status.textContent = msg; status.className = "dl-status show"; };
-  const setProgress = (p) => { const pct = Math.round(p * 100); progressInner.style.width = pct + "%"; progressText.textContent = pct + "%"; };
-  const encodeBtn = $("#dl-encode");
-  encodeBtn.disabled = true;
-  progressWrap.hidden = false;
+  const opts = readExportOpts(), status = $("#dl-status"), progressWrap = $("#ff-progress-wrap"), progressInner = $("#ff-progress-inner"), progressText = $("#ff-progress-text"), encodeBtn = $("#dl-encode");
+  encodeBtn.disabled = true; progressWrap.hidden = false;
   try {
-    const { blob, ext } = await ffmpegEncode(state.current, opts, setStatus, setProgress);
+    const { blob, ext, fallback } = await ffmpegEncode(state.current, opts, (msg) => { status.textContent = msg; status.className = "dl-status show"; }, (p) => { const pct = Math.round(p * 100); progressInner.style.width = pct + "%"; progressText.textContent = pct + "%"; });
     download(blob, `${sanitizeName(state.current.name)}.${ext}`);
-    status.textContent = `✅ Encoded: ${(blob.size/1024).toFixed(1)} KB · ${opts.format.toUpperCase()} · ${opts.bitrate}k · ${opts.sampleRate}Hz · ${opts.channels === 1 ? "mono" : "stereo"}`;
-    status.className = "dl-status ok show";
-    setProgress(1);
+    status.textContent = fallback
+      ? `✅ Saved via MediaRecorder fallback: ${(blob.size/1024).toFixed(1)} KB (WebM)`
+      : `✅ Encoded: ${(blob.size/1024).toFixed(1)} KB · ${opts.format.toUpperCase()} · ${opts.bitrate}k · ${opts.sampleRate}Hz · ${opts.channels === 1 ? "mono" : "stereo"}`;
+    status.className = "dl-status ok show"; progressInner.style.width = "100%"; progressText.textContent = "100%";
   } catch (err) {
-    console.error(err);
-    status.textContent = "❌ " + (err.message || "Encode failed") + " — try Quick record or CLI command.";
-    status.className = "dl-status err show";
+    status.textContent = "❌ " + (err.message || "Encode failed") + " — try Quick record or CLI command."; status.className = "dl-status err show";
   } finally { encodeBtn.disabled = false; }
 });
 $("#dl-close").addEventListener("click", closeExportModal);
@@ -2459,42 +2538,24 @@ dlModal.addEventListener("click", (e) => { if (e.target === dlModal) closeExport
 function loadFFOpts() {
   try {
     const o = JSON.parse(localStorage.getItem(FF_OPTS_LS) || "{}");
-    if (o.format) $("#ff-format").value = o.format;
-    if (o.bitrate) $("#ff-bitrate").value = o.bitrate;
-    if (o.sampleRate) $("#ff-sr").value = o.sampleRate;
-    if (o.channels) $("#ff-ch").value = o.channels;
-    if (o.filter) $("#ff-filter").value = o.filter;
-    if (o.duration) $("#ff-duration").value = o.duration;
-    if (o.trimStart) $("#ff-trim").value = o.trimStart;
-    if (o.embedArt) $("#ff-art").checked = true;
+    if (o.format) $("#ff-format").value = o.format; if (o.bitrate) $("#ff-bitrate").value = o.bitrate;
+    if (o.sampleRate) $("#ff-sr").value = o.sampleRate; if (o.channels) $("#ff-ch").value = o.channels;
+    if (o.filter) $("#ff-filter").value = o.filter; if (o.duration) $("#ff-duration").value = o.duration;
+    if (o.trimStart) $("#ff-trim").value = o.trimStart; if (o.embedArt) $("#ff-art").checked = true;
   } catch {}
 }
-function saveFFOpts() {
-  try { localStorage.setItem(FF_OPTS_LS, JSON.stringify(readExportOpts())); } catch {}
-}
-["#ff-format","#ff-bitrate","#ff-sr","#ff-ch","#ff-filter","#ff-duration","#ff-trim","#ff-art"].forEach(sel => {
-  const el = $(sel);
-  if (el) el.addEventListener("change", saveFFOpts);
-});
+function saveFFOpts() { try { localStorage.setItem(FF_OPTS_LS, JSON.stringify(readExportOpts())); } catch {} }
+["#ff-format","#ff-bitrate","#ff-sr","#ff-ch","#ff-filter","#ff-duration","#ff-trim","#ff-art"].forEach(sel => { const el = $(sel); if (el) el.addEventListener("change", saveFFOpts); });
 
 /* ======================= events ======================= */
 $$(".tab").forEach(tab => {
   tab.addEventListener("click", () => {
-    $$(".tab").forEach(t => t.setAttribute("aria-selected", "false"));
-    tab.setAttribute("aria-selected", "true");
+    $$(".tab").forEach(t => t.setAttribute("aria-selected", "false")); tab.setAttribute("aria-selected", "true");
     state.view = tab.dataset.view;
-    $("#ai-panel").hidden = state.view !== "ai";
-    $("#data-panel").hidden = state.view !== "data";
-    $("#grid").hidden = state.view === "data";
+    $("#ai-panel").hidden = state.view !== "ai"; $("#data-panel").hidden = state.view !== "data"; $("#grid").hidden = state.view === "data";
     if (state.view === "ai") {
-      $("#title").textContent = "AI station discovery";
-      $("#count").textContent = "";
-      clearGridForAI();
-      $("#more-wrap").hidden = true;
-      resetMoreUI();
-      resetAIStatus();
-      setTimeout(() => $("#ai-prompt").focus(), 100);
-      return;
+      $("#title").textContent = "AI station discovery"; $("#count").textContent = ""; clearGridForAI();
+      $("#more-wrap").hidden = true; resetMoreUI(); resetAIStatus(); setTimeout(() => $("#ai-prompt").focus(), 100); return;
     }
     if (state.view === "data") { loadDataView(); return; }
     load(true);
@@ -2503,77 +2564,50 @@ $$(".tab").forEach(tab => {
 
 let searchTimer;
 $("#q").addEventListener("input", (e) => {
-  state.query = e.target.value.trim();
-  clearTimeout(searchTimer);
+  state.query = e.target.value.trim(); clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === "search")));
-    state.view = "search"; $("#ai-panel").hidden = true; $("#data-panel").hidden = true; $("#grid").hidden = false;
-    load(true);
+    state.view = "search"; $("#ai-panel").hidden = true; $("#data-panel").hidden = true; $("#grid").hidden = false; load(true);
   }, 420);
 });
 $("#q").addEventListener("keydown", (e) => {
   if (e.key === "Enter") {
-    clearTimeout(searchTimer);
-    state.query = e.target.value.trim();
+    clearTimeout(searchTimer); state.query = e.target.value.trim();
     $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === "search")));
-    state.view = "search"; $("#ai-panel").hidden = true; $("#data-panel").hidden = true; $("#grid").hidden = false;
-    load(true);
+    state.view = "search"; $("#ai-panel").hidden = true; $("#data-panel").hidden = true; $("#grid").hidden = false; load(true);
   }
 });
-
 $("#filters").addEventListener("toggle", (e) => { if (e.target.open) loadFilterOptions(); });
-
 function applyFilters() {
-  state.country = $("#f-country").value;
-  state.tag = $("#f-tag").value;
-  state.language = $("#f-lang").value.trim();
-  state.codec = $("#f-codec").value;
-  state.minBitrate = $("#f-bitrate").value;
-  state.order = $("#f-order").value;
+  state.country = $("#f-country").value; state.tag = $("#f-tag").value; state.language = $("#f-lang").value.trim();
+  state.codec = $("#f-codec").value; state.minBitrate = $("#f-bitrate").value; state.order = $("#f-order").value;
   $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === "search")));
-  state.view = "search"; $("#ai-panel").hidden = true; $("#data-panel").hidden = true; $("#grid").hidden = false;
-  load(true);
+  state.view = "search"; $("#ai-panel").hidden = true; $("#data-panel").hidden = true; $("#grid").hidden = false; load(true);
 }
-["#f-country","#f-tag","#f-codec","#f-bitrate","#f-order"].forEach(sel =>
-  $(sel).addEventListener("change", applyFilters));
+["#f-country","#f-tag","#f-codec","#f-bitrate","#f-order"].forEach(sel => $(sel).addEventListener("change", applyFilters));
 $("#f-lang").addEventListener("change", applyFilters);
 
-function syncJinaUI() {
-  $("#force-jina").checked = state.forceJina;
-  $("#jina-toggle-wrap").classList.toggle("on", state.forceJina);
-  updateProxyStatus();
-}
+function syncJinaUI() { $("#force-jina").checked = state.forceJina; $("#jina-toggle-wrap").classList.toggle("on", state.forceJina); updateProxyStatus(); }
 $("#force-jina").addEventListener("change", (e) => {
-  state.forceJina = e.target.checked;
-  saveLS(LS.forceJina, state.forceJina);
-  syncJinaUI();
+  state.forceJina = e.target.checked; saveLS(LS.forceJina, state.forceJina); syncJinaUI();
   toast(state.forceJina ? "🛰️ All API calls will route through r.jina.ai" : "🌐 Direct API mode restored", 3000);
 });
 
 $("#grid").addEventListener("click", (e) => {
   const countryCard = e.target.closest("[data-country]");
   if (countryCard) {
-    const cc = countryCard.dataset.country;
-    state.country = cc;
-    $("#f-country").value = cc;
+    const cc = countryCard.dataset.country; state.country = cc; $("#f-country").value = cc;
     state.tag = ""; state.language = ""; state.codec = ""; state.minBitrate = "";
     $("#f-tag").value = ""; $("#f-lang").value = ""; $("#f-codec").value = ""; $("#f-bitrate").value = "";
-    state.view = "search";
-    $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === "search")));
-    $("#data-panel").hidden = true; $("#grid").hidden = false;
-    load(true);
-    toast(`🌍 Browsing ${countryCard.dataset.name}`);
-    return;
+    state.view = "search"; $$(".tab").forEach(t => t.setAttribute("aria-selected", String(t.dataset.view === "search")));
+    $("#data-panel").hidden = true; $("#grid").hidden = false; load(true); toast(`🌍 Browsing ${countryCard.dataset.name}`); return;
   }
-  const favBtn = e.target.closest("[data-fav]");
-  if (favBtn) { e.stopPropagation(); toggleFavorite(favBtn.dataset.fav); return; }
-  const card = e.target.closest(".card");
-  if (card && card.dataset.id) { const s = byId.get(card.dataset.id); if (s) playStation(s); }
+  const favBtn = e.target.closest("[data-fav]"); if (favBtn) { e.stopPropagation(); toggleFavorite(favBtn.dataset.fav); return; }
+  const card = e.target.closest(".card"); if (card && card.dataset.id) { const s = byId.get(card.dataset.id); if (s) playStation(s); }
 });
 $("#grid").addEventListener("keydown", (e) => {
   if (e.key !== "Enter" && e.key !== " ") return;
-  const card = e.target.closest(".card"); if (!card) return;
-  e.preventDefault();
+  const card = e.target.closest(".card"); if (!card) return; e.preventDefault();
   if (card.dataset.country) { card.click(); return; }
   if (card.dataset.id) { const s = byId.get(card.dataset.id); if (s) playStation(s); }
 });
@@ -2582,25 +2616,18 @@ $("#more").addEventListener("click", loadMore);
 $("#load-all").addEventListener("click", loadAllStations);
 $("#clear-cache").addEventListener("click", clearCache);
 $("#sync-hexradio").addEventListener("click", syncHexRadioManual);
-
 $("#surprise").addEventListener("click", async () => {
   $("#surprise").disabled = true;
   try {
     const list = await apiRetry("/json/stations/search", { order: "random", limit: 25, hidebroken: true });
     const pool = Array.isArray(list) ? list : [];
-    const https = pool.find(s => /^https:\/\//i.test(streamUrl(s)));
-    const pick = https || pool[0];
+    const pick = pool.find(s => /^https:\/\//i.test(streamUrl(s))) || pool[0];
     if (!pick) { toast("No random station found — try again."); return; }
     playStation(pick);
   } catch { toast("Couldn't reach the radio directory. Try again."); }
   finally { $("#surprise").disabled = false; }
 });
-
-$("#ai-go").addEventListener("click", () => {
-  const mood = $("#ai-prompt").value.trim();
-  if (!mood) { $("#ai-prompt").focus(); return; }
-  aiDiscover(mood, state.aiModel);
-});
+$("#ai-go").addEventListener("click", () => { const mood = $("#ai-prompt").value.trim(); if (!mood) { $("#ai-prompt").focus(); return; } aiDiscover(mood, state.aiModel); });
 $("#ai-prompt").addEventListener("keydown", (e) => { if (e.key === "Enter") $("#ai-go").click(); });
 
 $("#p-play").addEventListener("click", togglePlay);
@@ -2609,89 +2636,267 @@ $("#p-fav").addEventListener("click", () => { if (state.current) toggleFavorite(
 $("#p-dl").addEventListener("click", openExportModal);
 $("#p-art").addEventListener("click", () => { if (state.current) generateAIArt(state.current); });
 
-const vol = $("#vol");
-const savedVol = parseFloat(localStorage.getItem(LS.vol));
-vol.value = Number.isFinite(savedVol) ? savedVol : 0.8;
-audio.volume = parseFloat(vol.value);
-vol.addEventListener("input", () => {
-  audio.volume = parseFloat(vol.value);
-  try { localStorage.setItem(LS.vol, vol.value); } catch {}
-});
+const vol = $("#vol"), savedVol = parseFloat(localStorage.getItem(LS.vol));
+vol.value = Number.isFinite(savedVol) ? savedVol : 0.8; audio.volume = parseFloat(vol.value);
+vol.addEventListener("input", () => { audio.volume = parseFloat(vol.value); try { localStorage.setItem(LS.vol, vol.value); } catch {} });
 
-audio.addEventListener("playing", () => { isPlaying = true; setPlayIcon(true); });
-audio.addEventListener("pause", () => { isPlaying = false; setPlayIcon(false); });
+audio.addEventListener("playing", () => { clearStallWatchdog(); reconnectAttempts = 0; isPlaying = true; state.playing = true; setPlayIcon(true); setMediaSessionPlaybackState("playing"); if (state.current) publishNowPlaying(state.current); });
+audio.addEventListener("pause", () => { clearStallWatchdog(); isPlaying = false; state.playing = false; setPlayIcon(false); setMediaSessionPlaybackState("paused"); });
+audio.addEventListener("waiting", armStallWatchdog);
+audio.addEventListener("stalled", armStallWatchdog);
 audio.addEventListener("error", () => {
-  if (!state.current) return;
-  isPlaying = false; setPlayIcon(false);
+  clearStallWatchdog(); if (!state.current) return;
+  isPlaying = false; state.playing = false; setPlayIcon(false); setMediaSessionPlaybackState("paused");
   toast("Stream error — station may be offline or blocked. Try another.");
 });
-
 document.addEventListener("keydown", (e) => {
   const tag = (e.target.tagName || "").toLowerCase();
   if (tag === "input" || tag === "select" || tag === "textarea") return;
   if (e.code === "Space" && state.current) { e.preventDefault(); togglePlay(); }
 });
 
-if ("mediaSession" in navigator) {
-  try {
-    navigator.mediaSession.setActionHandler("play", () => togglePlay());
-    navigator.mediaSession.setActionHandler("pause", () => audio.pause());
-  } catch {}
-}
-
-setPlayIcon(false);
+initMediaSession(); setPlayIcon(false);
 
 /* ======================= boot ======================= */
-buildThemeGallery();
-buildCustomColorInputs();
-loadSettings();
-loadSavedTheme();
-bindDarkToggle();
-bindCustomReset();
+buildThemeGallery(); buildCustomColorInputs(); loadSettings(); loadSavedTheme(); bindDarkToggle(); bindCustomReset();
+window.HEXTheme = { applyTheme, applySystemTheme, applyCustomColors, loadSavedTheme, loadSettings, applyDarkMode, isDarkMode, getCustomColors, defaultCustomColors, THEMES, THEME_DEFS, THEME_SWATCHES, THEME_NAMES, contentOn, lumaHex, shiftHex, getSystemThemeColors, invalidateThemeColors, parseColor, mixRgb, hslToRgb, makeThemePalette, notifyThemeChange };
 
-window.HEXTheme = {
-  applyTheme,
-  applySystemTheme,
-  applyCustomColors,
-  loadSavedTheme,
-  loadSettings,
-  applyDarkMode,
-  isDarkMode,
-  getCustomColors,
-  defaultCustomColors,
-  THEMES,
-  THEME_NAMES,
-};
-
-renderModelPills();
-resetAIStatus();
-syncJinaUI();
-buildFilterOptionsSelect();
-loadFFOpts();
-renderLibVersions();
-load(true);
-
-(async () => {
-  const n = await getCachedCount();
-  if (n) console.log(`[cache] ${n.toLocaleString()} stations cached locally`);
-})();
-
-(async () => {
-  try {
-    const count = await loadAllCountries();
-    if (count) console.log(`[countries] auto-loaded ${count}`);
-  } catch (e) { console.warn("auto countries failed", e); }
-})();
-
+renderModelPills(); resetAIStatus(); syncJinaUI(); buildFilterOptionsSelect(); loadFFOpts(); renderLibVersions(); load(true);
+(async () => { const n = await getCachedCount(); if (n) console.log(`[cache] ${n.toLocaleString()} stations cached locally`); })();
+(async () => { try { const count = await loadAllCountries(); if (count) console.log(`[countries] auto-loaded ${count}`); } catch {} })();
 setTimeout(() => { syncHexRadioSilent().catch(()=>{}); }, 2500);
 setInterval(() => { syncHexRadioSilent().catch(()=>{}); }, 15 * 60 * 1000);
+window.addEventListener("pageshow", () => { if (state.current) $("#player").classList.add("show"); });
 
-window.addEventListener("pageshow", () => {
-  if (state.current) $("#player").classList.add("show");
-});
+/* ======================= PWA + IN-APP INSTALL NOTIFICATION ======================= */
+(function initPWA() {
+  const baseHref = new URL('./', location.href).href;
+  const iconSvg = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#0b0f16"/><circle cx="256" cy="256" r="190" fill="none" stroke="#38e0b0" stroke-width="24"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-size="230">📻</text></svg>`);
+  const link = document.getElementById("pwa-manifest");
+  if (link) {
+    link.href = "data:application/manifest+json;charset=utf-8," + encodeURIComponent(JSON.stringify({
+      id: baseHref, name: "HEX - AI RADIO Browser", short_name: "HEX - AI RADIO",
+      description: "50k+ internet radio stations, HD audio, free keyless AI discovery, and FFmpeg export.",
+      start_url: baseHref, scope: baseHref, display: "standalone", orientation: "any",
+      background_color: "#0b0f16", theme_color: "#0b0f16", prefer_related_applications: false,
+      categories: ["music", "entertainment"],
+      icons: [{ src: iconSvg, sizes: "192x192", type: "image/svg+xml", purpose: "any" }, { src: iconSvg, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }]
+    }));
+  }
+
+  const banner = $("#pwa-banner");
+  const installBtn = $("#pwa-install-btn");
+  const dismissBtn = $("#pwa-dismiss-btn");
+  const headerInstall = $("#header-install");
+  const pwaTitle = $("#pwa-title");
+  const pwaDesc = $("#pwa-desc");
+
+  const isStandalone = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent) && !window.MSStream;
+  let deferredPrompt = null;
+
+  function showBanner({ force = false } = {}) {
+    if (isStandalone) return;
+    if (!force && loadLS(LS.pwaDismissed, false)) return;
+    if (!banner) return;
+    if (deferredPrompt) {
+      if (pwaTitle) pwaTitle.textContent = "Install HEX - AI RADIO";
+      if (pwaDesc) pwaDesc.textContent = "Add to your home screen for offline favorites, background controls & faster launch.";
+      if (installBtn) installBtn.hidden = false;
+    } else if (isIOS) {
+      if (pwaTitle) pwaTitle.textContent = "Add HEX - AI RADIO to Home Screen";
+      if (pwaDesc) pwaDesc.textContent = "Tap Share in Safari, then choose “Add to Home Screen”.";
+      if (installBtn) installBtn.hidden = true;
+    } else {
+      if (pwaTitle) pwaTitle.textContent = "Install HEX - AI RADIO WebApp";
+      if (pwaDesc) pwaDesc.textContent = "Open over HTTPS on GitHub Pages for native install, or use your browser menu → Install app.";
+      if (installBtn) installBtn.hidden = false;
+    }
+    banner.hidden = false;
+  }
+
+  async function triggerInstall() {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      if (banner) banner.hidden = true;
+      if (outcome === "accepted") toast("✅ Installing HEX - AI RADIO…");
+      return true;
+    }
+    if (location.protocol !== "https:" && location.hostname !== "localhost") {
+      toast("ℹ️ Browser PWA install requires HTTPS (GitHub Pages).", 4000);
+      showBanner({ force: true });
+      return false;
+    }
+    if (isIOS) {
+      toast("Tap Share → Add to Home Screen to install", 4500);
+      showBanner({ force: true });
+      return false;
+    }
+    toast("Use your browser menu → Install app", 3500);
+    showBanner({ force: true });
+    return false;
+  }
+
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    showBanner();
+    toast("📲 HEX - AI RADIO ready to install", 3500);
+  });
+
+  if (!isStandalone) {
+    setTimeout(() => showBanner(), 1400);
+  }
+
+  installBtn?.addEventListener("click", () => { triggerInstall(); });
+  headerInstall?.addEventListener("click", () => { triggerInstall(); });
+  dismissBtn?.addEventListener("click", () => {
+    if (banner) banner.hidden = true;
+    saveLS(LS.pwaDismissed, true);
+  });
+
+  window.addEventListener("appinstalled", () => {
+    deferredPrompt = null;
+    if (banner) banner.hidden = true;
+    if (headerInstall) headerInstall.hidden = true;
+    toast("✅ HEX - AI RADIO installed!");
+  });
+
+  window.HEXPWA = {
+    canInstall: () => !!deferredPrompt,
+    install: triggerInstall,
+    showBanner: () => showBanner({ force: true })
+  };
+
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.hostname === "localhost")) {
+    const swCode = `
+      self.addEventListener("install", () => self.skipWaiting());
+      self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+    `;
+    const swBlob = new Blob([swCode], { type: "application/javascript" });
+    const swUrl = URL.createObjectURL(swBlob);
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register(swUrl, { scope: "./" }).catch(() => {});
+    });
+  }
+})();
+
+/* ======================= OFFLINE MONITOR ======================= */
+(function initNetworkMonitor() {
+  const banner = document.getElementById("offline-banner"); if (!banner) return;
+  let wasOffline = !navigator.onLine, wasPlayingBeforeDrop = false;
+  window.addEventListener("offline", () => { wasOffline = true; wasPlayingBeforeDrop = !!(state.current && (state.playing || !audio.paused)); banner.hidden = false; updateProxyStatus(true); toast("📡 Connection lost — offline mode active", 4000); });
+  window.addEventListener("online", () => {
+    banner.hidden = true; updateProxyStatus(false); if (!wasOffline) return; wasOffline = false; toast("✅ Back online — connection restored", 3500);
+    if (wasPlayingBeforeDrop && state.current) {
+      wasPlayingBeforeDrop = false; const url = pickStationUrl(state.current);
+      if (url) { audio.src = url + (url.includes("?") ? "&" : "?") + "_hx=" + Date.now(); audio.load(); audio.play().then(() => toast(`▶ Reconnected to ${state.current.name}`, 3000)).catch(() => {}); }
+    }
+  });
+  if (!navigator.onLine) { banner.hidden = false; updateProxyStatus(true); }
+})();
+
+/* ======================= VISUALIZER ======================= */
+(function initSpectrumVisualizer() {
+  const canvas = document.getElementById("viz-canvas"); if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const MODES = [{ id: "bars", label: "Spectrum Bars" }, { id: "mirror", label: "Mirror Bars" }, { id: "wave", label: "Smooth Waveform" }];
+  const MODE_KEY = "hex.vizmode.v1";
+  let modeIdx = Math.max(0, MODES.findIndex((m) => m.id === loadLS(MODE_KEY, "bars"))), rafId = null, paletteFn = makeThemePalette(), peaks = new Float32Array(48);
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2), rect = canvas.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    canvas.width = Math.round(rect.width * dpr); canvas.height = Math.round(rect.height * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  function drawBars(w, h, now, mirror) {
+    const bars = Math.max(24, Math.min(48, Math.floor(w / 14)));
+    if (peaks.length !== bars) peaks = new Float32Array(bars);
+    const gap = 3, barW = Math.max(2, (w - gap * (bars - 1)) / bars), volScale = Math.max(0.15, audio.volume || 0.8), tSec = now * 0.0022;
+    for (let i = 0; i < bars; i++) {
+      const ratio = i / Math.max(1, bars - 1); let norm = 0;
+      if (state.playing && !audio.paused) {
+        const wave = Math.sin(tSec * 2.1 + i * 0.42) * 0.32 + Math.sin(tSec * 3.7 - i * 0.25) * 0.24 + Math.cos(tSec * 1.4 + i * 0.7) * 0.18 + 0.42;
+        norm = Math.max(0.06, Math.min(0.95, wave * (1 - Math.abs(ratio - 0.35) * 0.55) * volScale));
+      }
+      peaks[i] = Math.max(norm, peaks[i] - 0.025); const x = i * (barW + gap); ctx.fillStyle = paletteFn(ratio);
+      const barH = Math.max(2, peaks[i] * (h - (mirror ? 6 : 4)));
+      const y = mirror ? (h - barH) / 2 : h - barH;
+      ctx.beginPath(); ctx.roundRect(x, y, barW, barH, mirror ? 3 : [3, 3, 0, 0]); ctx.fill();
+    }
+  }
+  function drawWaveform(w, h, now) {
+    const midY = h / 2, volScale = Math.max(0.15, audio.volume || 0.8), playing = state.playing && !audio.paused;
+    const grad = ctx.createLinearGradient(0, 0, w, 0); grad.addColorStop(0, paletteFn(0)); grad.addColorStop(0.5, paletteFn(0.5)); grad.addColorStop(1, paletteFn(1));
+    ctx.lineWidth = 2; ctx.strokeStyle = grad; ctx.lineJoin = "round"; ctx.lineCap = "round"; ctx.beginPath();
+    const points = 72, tSec = now * 0.003;
+    for (let i = 0; i <= points; i++) {
+      const ratio = i / points, x = ratio * w; let amp = 0;
+      if (playing) amp = (Math.sin(tSec * 2.8 + ratio * 14) * 0.45 + Math.sin(tSec * 4.9 - ratio * 23) * 0.3 + Math.cos(tSec * 1.9 + ratio * 9) * 0.25) * Math.sin(ratio * Math.PI) * volScale * 0.78;
+      const y = midY + amp * (h * 0.42); if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }
+  function drawFrame(now) {
+    rafId = requestAnimationFrame(drawFrame);
+    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return;
+    ctx.clearRect(0, 0, w, h);
+    const mode = MODES[modeIdx].id;
+    if (mode === "wave") drawWaveform(w, h, now); else drawBars(w, h, now, mode === "mirror");
+  }
+  function start() { resize(); if (!rafId) rafId = requestAnimationFrame(drawFrame); }
+  canvas.addEventListener("click", () => { modeIdx = (modeIdx + 1) % MODES.length; saveLS(MODE_KEY, MODES[modeIdx].id); toast(`🎛️ Visualizer: ${MODES[modeIdx].label}`, 2000); });
+  state.viz = { onThemeChange() { paletteFn = makeThemePalette(); } };
+  audio.addEventListener("play", start); audio.addEventListener("playing", start); window.addEventListener("resize", resize); resize();
+})();
+
+/* ======================= SLEEP TIMER ======================= */
+(function initSleepTimer() {
+  const PRESETS = [0, 15, 30, 45, 60, 90], FADE_MS = 10000;
+  let presetIdx = 0, endTime = 0, tickTimer = null, fadeRaf = null, savedVolume = null, fading = false;
+  const pill = document.createElement("button"); pill.id = "sleep-pill"; pill.hidden = true; pill.title = "Sleep timer active — click to cancel"; pill.setAttribute("aria-label", "Cancel sleep timer");
+  document.body.appendChild(pill);
+  function fmtRemaining(ms) { const s = Math.max(0, Math.ceil(ms / 1000)); return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }
+  function restoreVolume() { if (savedVolume !== null) { audio.volume = savedVolume; if (vol) vol.value = String(savedVolume); savedVolume = null; } }
+  function cancel(silent = false) {
+    if (tickTimer) { clearInterval(tickTimer); tickTimer = null; } if (fadeRaf) { cancelAnimationFrame(fadeRaf); fadeRaf = null; }
+    endTime = 0; presetIdx = 0; fading = false; pill.hidden = true; restoreVolume();
+    if (!silent) toast("🌙 Sleep timer cancelled", 2200);
+  }
+  function runFadeOut() {
+    if (fading) return; fading = true; savedVolume = audio.volume; const fadeStart = performance.now();
+    function step(now) {
+      if (!fading) return;
+      const p = Math.min(1, (now - fadeStart) / FADE_MS), nextVol = Math.max(0, savedVolume * 0.5 * (1 + Math.cos(Math.PI * p)));
+      audio.volume = nextVol; if (vol) vol.value = String(nextVol);
+      if (p < 1) fadeRaf = requestAnimationFrame(step); else { stopPlayback(); cancel(true); toast("🌙 Sleep timer finished — playback stopped", 4000); }
+    }
+    fadeRaf = requestAnimationFrame(step);
+  }
+  function start(minutes) {
+    cancel(true); const mins = Number(minutes); if (!Number.isFinite(mins) || mins <= 0) return;
+    endTime = Date.now() + mins * 60 * 1000; pill.hidden = false;
+    function update() {
+      const left = endTime - Date.now();
+      if (left <= FADE_MS && !fading) runFadeOut();
+      if (left <= 0) { clearInterval(tickTimer); tickTimer = null; return; }
+      pill.innerHTML = `<i class="fa-solid fa-moon"></i><span>${fmtRemaining(left)}</span>`;
+    }
+    update(); tickTimer = setInterval(update, 500); toast(`🌙 Sleep timer set for ${mins} min`, 2500);
+  }
+  function cycle() { presetIdx = (presetIdx + 1) % PRESETS.length; if (PRESETS[presetIdx] === 0) cancel(); else start(PRESETS[presetIdx]); }
+  pill.addEventListener("click", () => cancel());
+  document.addEventListener("keydown", (e) => {
+    const tag = (e.target.tagName || "").toLowerCase();
+    if (tag === "input" || tag === "select" || tag === "textarea") return;
+    if ((e.key === "t" || e.key === "T") && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); cycle(); }
+  });
+  window.HEXSleepTimer = { start, cancel, cycle, remainingMs: () => Math.max(0, endTime - Date.now()) };
+})();
 })();
 </script>
-  <script>
+<script>
 // Disable right-click
 document.addEventListener('contextmenu', (e) => e.preventDefault());
 
@@ -2719,6 +2924,503 @@ document.onkeydown = (e) => {
   document.onmousedown=new Function ("return false" );
   document.onmouseup=new Function ("return true" );
  }
+</script>
+<script>
+(function (window, document) {
+  'use strict';
+
+  /* Idempotent install — loading the script twice is a no-op. */
+  if (window.XSSGuard && window.HexGuard) return;
+
+  /* ======================================================================
+     PART 1 — ALLOW-LIST XSS SANITIZER
+     ====================================================================== */
+  var XSSGuard = (function () {
+
+    var ALLOWED_TAGS = new Set([
+      'a','abbr','b','bdi','bdo','blockquote','br','caption','cite','code',
+      'col','colgroup','dd','del','details','dfn','div','dl','dt','em',
+      'figcaption','figure','h1','h2','h3','h4','h5','h6','hr','i','img',
+      'ins','kbd','li','mark','ol','p','pre','q','rp','rt','ruby','s','samp',
+      'small','span','strong','sub','summary','sup','table','tbody','td',
+      'tfoot','th','thead','time','tr','u','ul','var','wbr'
+    ]);
+
+    var FORBID_TAGS = new Set([
+      'script','style','iframe','frame','frameset','object','embed','applet',
+      'link','meta','base','form','input','button','textarea','select',
+      'option','optgroup','svg','math','template','noscript','noembed',
+      'noframes','xmp','plaintext','title','head','body','html','marquee',
+      'bgsound','audio','video','source','track','canvas','portal','dialog',
+      'slot','param'
+    ]);
+
+    var ALLOWED_ATTRS = new Set([
+      'abbr','align','alt','cite','class','colspan','datetime','dir','height',
+      'href','hreflang','id','lang','loading','name','open','referrerpolicy',
+      'rel','reversed','role','rowspan','scope','size','span','src','start',
+      'target','title','type','value','width','decoding'
+    ]);
+
+    var URL_ATTRS = new Set([
+      'href','src','cite','action','formaction','poster','background',
+      'longdesc','usemap','xlink:href'
+    ]);
+
+    var SAFE_SCHEMES = /^(?:https?|mailto|tel|ftp):/i;
+    var DATA_IMAGE   = /^data:image\/(?:png|gif|jpe?g|webp|bmp|avif);base64,[a-z0-9+/=]+$/i;
+    var ATTR_NAME    = /^[a-z][a-z0-9-]*$/;
+    var CTRL_CHARS   = /[\u0000-\u0020\u007f-\u00a0\u1680\u2000-\u200f\u2028\u2029\u202f\u205f\u3000\ufeff]/g;
+
+    /* Strip control / zero-width characters used to smuggle "java\nscript:"
+       style schemes past naive filters. */
+    function compact(v) { return String(v).replace(CTRL_CHARS, ''); }
+
+    function isSafeURL(value, allowDataImage) {
+      var v = compact(value);
+      if (!v) return true;
+      if (v.charAt(0) === '#' || v.charAt(0) === '?' || v.charAt(0) === '/') return true;
+      if (v.indexOf('./') === 0 || v.indexOf('../') === 0) return true;
+      if (SAFE_SCHEMES.test(v)) return true;
+      if (allowDataImage && DATA_IMAGE.test(v)) return true;
+      return false;
+    }
+
+    function cleanNode(node, doc) {
+      /* Text is always safe once re-serialised. */
+      if (node.nodeType === 3) return doc.createTextNode(node.nodeValue);
+
+      /* Comments, CDATA, processing instructions — drop. */
+      if (node.nodeType !== 1) return null;
+
+      var tag = node.tagName.toLowerCase();
+      if (FORBID_TAGS.has(tag)) return null;
+
+      var keep = ALLOWED_TAGS.has(tag);
+      var target = keep ? doc.createElement(tag) : doc.createDocumentFragment();
+
+      if (keep) {
+        var attrs = Array.prototype.slice.call(node.attributes);
+        for (var i = 0; i < attrs.length; i++) {
+          var name  = attrs[i].name.toLowerCase();
+          var value = attrs[i].value;
+
+          if (!ATTR_NAME.test(name)) continue;                // weird names
+          if (name.indexOf('on') === 0) continue;             // onerror, onload, …
+          if (name === 'style') continue;                     // css exfil surface
+          if (!ALLOWED_ATTRS.has(name) &&
+              name.indexOf('aria-') !== 0 &&
+              name.indexOf('data-') !== 0) continue;
+
+          if (URL_ATTRS.has(name) &&
+              !isSafeURL(value, tag === 'img' && name === 'src')) continue;
+
+          try { target.setAttribute(name, value); } catch (e) { /* ignore */ }
+        }
+
+        if (tag === 'a' && target.getAttribute('href')) {
+          target.setAttribute('rel', 'noopener noreferrer nofollow');
+          if (!target.getAttribute('target')) target.setAttribute('target', '_blank');
+        }
+        if (tag === 'img') {
+          if (!target.hasAttribute('alt')) target.setAttribute('alt', '');
+          target.setAttribute('loading', 'lazy');
+          target.setAttribute('referrerpolicy', 'no-referrer');
+        }
+      }
+
+      var children = Array.prototype.slice.call(node.childNodes);
+      for (var c = 0; c < children.length; c++) {
+        var cleaned = cleanNode(children[c], doc);
+        if (cleaned) target.appendChild(cleaned);
+      }
+      return target;
+    }
+
+    /**
+     * Sanitize untrusted HTML.
+     * @param {string} dirty
+     * @returns {string} safe HTML
+     */
+    function sanitize(dirty) {
+      if (dirty == null) return '';
+      var doc = new DOMParser().parseFromString(
+        '<!doctype html><html><body>' + String(dirty), 'text/html'
+      );
+      var out = doc.createElement('div');
+      var kids = Array.prototype.slice.call(doc.body.childNodes);
+      for (var i = 0; i < kids.length; i++) {
+        var cleaned = cleanNode(kids[i], doc);
+        if (cleaned) out.appendChild(cleaned);
+      }
+      return out.innerHTML;
+    }
+
+    /**
+     * Sanitize and return a detached element ready to insert.
+     * @param {string} dirty
+     * @returns {HTMLElement}
+     */
+    function sanitizeToElement(dirty) {
+      var holder = document.createElement('div');
+      holder.innerHTML = sanitize(dirty);
+      return holder;
+    }
+
+    return {
+      sanitize: sanitize,
+      sanitizeToElement: sanitizeToElement,
+      ALLOWED_TAGS: ALLOWED_TAGS,
+      FORBID_TAGS: FORBID_TAGS,
+      ALLOWED_ATTRS: ALLOWED_ATTRS
+    };
+  })();
+
+  /* ======================================================================
+     PART 2 — RUNTIME HARDENING
+     ====================================================================== */
+  var HexGuard = (function () {
+
+    var config = {
+      autoStart:        true,        // boot on DOMContentLoaded
+      profile:          'balanced',  // 'balanced' | 'strict'
+      hotkeys:          true,
+      contextMenu:      true,
+      drag:             true,
+      selection:        true,
+      consoleBlackout:  false,       // off — SDR apps log status here
+      devtoolsDetect:   'log',       // 'off' | 'log' | 'punish'
+      sourceNoise:      false,       // off — mutates the live DOM
+      punishWindowMs:   60000,
+      punishStrikes:    3
+    };
+
+    var status = {
+      started: false,
+      hotkeys: false, contextMenu: false, drag: false, selection: false,
+      console: false, devtools: false, sourceNoise: false
+    };
+
+    var timers    = [];
+    var listeners = [];
+    var punishState = { last: 0, strikes: 0 };
+
+    /* --------------------------------------------------------- utilities */
+    function nowStr() {
+      var d = new Date();
+      return String(d.getHours()).padStart(2, '0') + ':' +
+             String(d.getMinutes()).padStart(2, '0') + ':' +
+             String(d.getSeconds()).padStart(2, '0');
+    }
+
+    function emit(type, detail) {
+      try {
+        document.dispatchEvent(new CustomEvent('hexguard:' + type, { detail: detail }));
+      } catch (e) { /* ignore */ }
+    }
+
+    function log(msg, level) {
+      emit('log', { time: nowStr(), message: msg, level: level || 'info' });
+    }
+
+    function isNative(fn) {
+      try {
+        return typeof fn === 'function' &&
+          /\{\s*\[native code\]\s*\}/.test(Function.prototype.toString.call(fn));
+      } catch (e) { return false; }
+    }
+
+    function exempt(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest('[data-hexguard-allow]');
+    }
+
+    function isFormField(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest(
+        'input, textarea, select, [contenteditable=""], [contenteditable="true"]'
+      );
+    }
+
+    function isMedia(target) {
+      if (!target || !target.closest) return false;
+      return !!target.closest('audio, video, canvas, picture');
+    }
+
+    function addListener(target, type, handler, options) {
+      target.addEventListener(type, handler, options);
+      listeners.push({ target: target, type: type, handler: handler, options: options });
+    }
+
+    /* ------------------------------------------------------------ punish */
+    function punish(reason) {
+      var t = Date.now();
+      if (t - punishState.last < config.punishWindowMs) {
+        punishState.strikes++;
+        if (punishState.strikes < config.punishStrikes) return;
+      } else {
+        punishState.strikes = 1;
+      }
+      punishState.last = t;
+
+      emit('punish', { reason: reason, time: t });
+      log('PUNISH: ' + reason, 'error');
+
+      if (config.devtoolsDetect === 'punish') {
+        try {
+          document.documentElement.innerHTML = '';
+          window.location.reload();
+        } catch (e) { /* ignore */ }
+      }
+    }
+
+    /* ------------------------------------------------------ DevTools watch */
+    function startAntiDevTools() {
+      if (status.devtools || config.devtoolsDetect === 'off') return;
+      status.devtools = true;
+
+      var TOL_MS       = 150;
+      var VIEWPORT_TOL = 240;
+      var strikes      = 0;
+
+      function tick() {
+        if (document.hidden) return;
+
+        /* Spoof detection: primitives we rely on were patched. */
+        if (!isNative(Date.now) ||
+            !isNative(window.eval) ||
+            !isNative(Function.prototype.toString)) {
+          log('runtime tampering detected', 'warn');
+          if (config.devtoolsDetect === 'punish') punish('runtime tampering detected');
+          return;
+        }
+
+        /* `debugger` only pauses when a debugger is attached. */
+        var t0 = performance.now();
+        // eslint-disable-next-line no-debugger
+        debugger;
+        var delta = performance.now() - t0;
+
+        var wDelta = Math.abs(window.outerWidth  - window.innerWidth);
+        var hDelta = Math.abs(window.outerHeight - window.innerHeight);
+
+        var suspicious = delta > TOL_MS ||
+                         wDelta > VIEWPORT_TOL ||
+                         hDelta > VIEWPORT_TOL;
+
+        strikes = suspicious ? strikes + 1 : Math.max(0, strikes - 1);
+
+        if (strikes >= 3) {
+          strikes = 0;
+          log('DevTools detected', 'warn');
+          if (config.devtoolsDetect === 'punish') punish('DevTools detected');
+        }
+      }
+
+      timers.push(window.setInterval(tick, 1000));
+      log('DevTools watchdog started');
+    }
+
+    /* -------------------------------------------------------------- hotkeys */
+    function startHotkeys() {
+      if (status.hotkeys || !config.hotkeys) return;
+      status.hotkeys = true;
+
+      var BLOCKED = [
+        { ctrl: false, shift: false, alt: false, meta: false, key: 'F12', code: 123, label: 'F12' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'I', code: 73,  label: 'Ctrl+Shift+I' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'J', code: 74,  label: 'Ctrl+Shift+J' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'C', code: 67,  label: 'Ctrl+Shift+C' },
+        { ctrl: true,  shift: true,  alt: false, meta: false, key: 'K', code: 75,  label: 'Ctrl+Shift+K' },
+        { ctrl: true,  shift: false, alt: false, meta: false, key: 'U', code: 85,  label: 'Ctrl+U' },
+        { ctrl: false, shift: false, alt: true,  meta: true,  key: 'I', code: 73,  label: 'Cmd+Alt+I' },
+        { ctrl: false, shift: false, alt: true,  meta: true,  key: 'J', code: 74,  label: 'Cmd+Alt+J' },
+        { ctrl: false, shift: false, alt: true,  meta: true,  key: 'C', code: 67,  label: 'Cmd+Alt+C' }
+      ];
+
+      function match(ev, r) {
+        return r.ctrl === ev.ctrlKey && r.shift === ev.shiftKey &&
+               r.alt  === ev.altKey  && r.meta  === ev.metaKey &&
+               ((ev.key || '').toUpperCase() === r.key ||
+                ev.keyCode === r.code || ev.which === r.code);
+      }
+
+      addListener(document, 'keydown', function (ev) {
+        for (var i = 0; i < BLOCKED.length; i++) {
+          if (match(ev, BLOCKED[i])) {
+            /* preventDefault only — the app's own handlers still fire. */
+            ev.preventDefault();
+            log('blocked hotkey ' + BLOCKED[i].label);
+            return;
+          }
+        }
+      }, true);
+
+      log('hotkey lockdown active');
+    }
+
+    /* -------------------------------------------------------- context menu */
+    function startContextMenu() {
+      if (status.contextMenu || !config.contextMenu) return;
+      status.contextMenu = true;
+      addListener(document, 'contextmenu', function (ev) {
+        if (isFormField(ev.target) || exempt(ev.target)) return;
+        ev.preventDefault();
+        log('context menu blocked');
+      }, true);
+    }
+
+    /* --------------------------------------------------------------- drag */
+    function startDrag() {
+      if (status.drag || !config.drag) return;
+      status.drag = true;
+      addListener(document, 'dragstart', function (ev) {
+        if (isFormField(ev.target) || isMedia(ev.target) || exempt(ev.target)) return;
+        ev.preventDefault();
+      }, true);
+    }
+
+    /* ---------------------------------------------------------- selection */
+    function startSelection() {
+      if (status.selection || !config.selection) return;
+      status.selection = true;
+      addListener(document, 'selectstart', function (ev) {
+        if (isFormField(ev.target) || exempt(ev.target)) return;
+        ev.preventDefault();
+      }, true);
+    }
+
+    /* ------------------------------------------------------------ console */
+    function startConsoleBlackout() {
+      if (status.console || !config.consoleBlackout) return;
+      status.console = true;
+      var noop = function () { return null; };
+      var methods = [
+        'log','debug','warn','error','info','dir','dirxml','assert','table',
+        'trace','group','groupCollapsed','groupEnd','time','timeEnd','timeLog',
+        'profile','profileEnd','count','countReset'
+      ];
+      for (var i = 0; i < methods.length; i++) {
+        try { console[methods[i]] = noop; } catch (e) { /* frozen console */ }
+      }
+      log('console output blacked out');
+    }
+
+    /* -------------------------------------------------------- source noise */
+    var NOISE_SKIP = new Set([
+      'script','style','link','meta','title','textarea','input','select',
+      'option','iframe','canvas','svg','template','video','audio','picture',
+      'object','embed'
+    ]);
+
+    function rnd(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
+    }
+    function rndStr(min, max) {
+      var a = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ';
+      var out = '', n = rnd(min, max);
+      for (var i = 0; i < n; i++) out += a.charAt(Math.floor(Math.random() * a.length));
+      return out;
+    }
+
+    function applyNoise() {
+      var body = document.body;
+      if (!body) return;
+      var els = body.querySelectorAll('*'), budget = 400;
+      for (var i = 0; i < els.length && budget > 0; i++) {
+        var el = els[i];
+        if (el.hasAttribute('data-hexguard-done')) continue;
+        if (el.closest('[data-hexguard-allow]')) continue;
+        if (NOISE_SKIP.has(el.tagName.toLowerCase())) continue;
+        el.setAttribute('data-hexguard-done', '');
+        budget--;
+
+        var ac = rnd(3, 10);
+        for (var a = 0; a < ac; a++) {
+          try { el.setAttribute(rndStr(6, 12), Math.random() < 0.5 ? rndStr(2, 8) : ''); }
+          catch (e) { /* invalid name, ignore */ }
+        }
+        var cc = rnd(1, 3);
+        for (var k = 0; k < cc; k++) {
+          try { el.classList.add(rndStr(6, 20)); } catch (e) { /* ignore */ }
+        }
+      }
+    }
+
+    function startSourceNoise() {
+      if (status.sourceNoise || !config.sourceNoise) return;
+      status.sourceNoise = true;
+      var run = function () { try { applyNoise(); } catch (e) { /* never break page */ } };
+      if (typeof window.requestIdleCallback === 'function') {
+        window.requestIdleCallback(run, { timeout: 2000 });
+      } else {
+        window.setTimeout(run, 700);
+      }
+      log('DOM source noise scheduled');
+    }
+
+    /* ----------------------------------------------------------- lifecycle */
+    function start(profile) {
+      if (profile === 'strict') {
+        config.profile = 'strict';
+        config.consoleBlackout = true;
+        config.devtoolsDetect  = 'punish';
+      }
+      if (status.started) return status;
+      status.started = true;
+      startHotkeys();
+      startContextMenu();
+      startDrag();
+      startSelection();
+      startConsoleBlackout();
+      startSourceNoise();
+      startAntiDevTools();
+      emit('start', status);
+      return status;
+    }
+
+    function stop() {
+      for (var i = 0; i < timers.length; i++) window.clearInterval(timers[i]);
+      timers.length = 0;
+      for (var j = 0; j < listeners.length; j++) {
+        var l = listeners[j];
+        try { l.target.removeEventListener(l.type, l.handler, l.options); } catch (e) { /* ignore */ }
+      }
+      listeners.length = 0;
+      status.started = false;
+      emit('stop', status);
+    }
+
+    function pause()  { stop(); }
+    function resume() { return start(); }
+
+    return {
+      config: config,
+      status: status,
+      start: start, stop: stop, pause: pause, resume: resume,
+      logEvent: log,
+      isNative: isNative,
+      randomInt: rnd, randomString: rndStr
+    };
+  })();
+
+  /* ======================================================================
+     PART 3 — EXPORT + AUTO-BOOT
+     ====================================================================== */
+  window.XSSGuard = XSSGuard;
+  window.HexGuard = HexGuard;
+
+  function boot() {
+    if (HexGuard.config.autoStart) HexGuard.start();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, { once: true });
+  } else {
+    boot();
+  }
+
+})(window, document);
 </script>
 <script>
    document.onkeydown = function(e) {
