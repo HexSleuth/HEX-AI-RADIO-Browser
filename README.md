@@ -17,11 +17,11 @@
 
 <!-- Primary Mobile-Friendly CTA Buttons -->
 <a href="https://hexsleuth.github.io/HEX-AI-RADIO-Browser/">
-  <img src="https://img.shields.io/badge/LAUNCH%20LIVE%20APP-00D2FF?style=for-the-badge&logo=radio&logoColor=0b0f19" height="36" alt="Launch Live App" />
+  <img src="https://img.shields.io/badge/LAUNCH_LIVE_APP-00D2FF?style=for-the-badge&logo=googlechrome&logoColor=0b0f19" height="36" alt="Launch Live App" />
 </a>
 &nbsp;
 <a href="https://github.com/hexsleuth/HEX-AI-RADIO-Browser/issues">
-  <img src="https://img.shields.io/badge/REPORT%20BUG-161B22?style=for-the-badge&logo=github&logoColor=white" height="36" alt="Report Bug" />
+  <img src="https://img.shields.io/badge/REPORT_BUG-161B22?style=for-the-badge&logo=github&logoColor=white" height="36" alt="Report Bug" />
 </a>
 
 <br/><br/>
@@ -132,16 +132,20 @@ Connected to the round-robin DNS pool at `all.api.radio-browser.info`—indexed 
 ## 🛠️ Tech Stack
 
 <div align="center">
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0b0f19)
-![PWA](https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)
-![FFmpeg.wasm](https://img.shields.io/badge/FFmpeg.wasm-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)
-![Pollinations AI](https://img.shields.io/badge/Pollinations.ai-7C4DFF?style=for-the-badge&logo=openai&logoColor=white)
-![Radio Browser API](https://img.shields.io/badge/Radio%20Browser%20API-00B0FF?style=for-the-badge&logo=fastapi&logoColor=white)
-![Jina Proxy](https://img.shields.io/badge/r.jina.ai%20Proxy-FF4081?style=for-the-badge&logo=cloudflare&logoColor=white)
-
+  <img src="https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML5" />
+  <img src="https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css&logoColor=white" alt="CSS3" />
+  <img src="https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=0b0f19" alt="JavaScript" />
+  <img src="https://img.shields.io/badge/PWA-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white" alt="PWA" />
+  <img src="https://img.shields.io/badge/FFmpeg.wasm-007808?style=for-the-badge&logo=ffmpeg&logoColor=white" alt="FFmpeg.wasm" />
+  <a href="https://pollinations.ai/">
+    <img src="https://img.shields.io/badge/Pollinations.ai-7C4DFF?style=for-the-badge&logo=probot&logoColor=white" alt="Pollinations.ai" />
+  </a>
+  <a href="https://www.radio-browser.info/">
+    <img src="https://img.shields.io/badge/Radio_Browser-API-00B0FF?style=for-the-badge&logo=rss&logoColor=white" alt="Radio Browser API" />
+  </a>
+  <a href="https://r.jina.ai/">
+    <img src="https://img.shields.io/badge/r.jina.ai-Proxy-FF4081?style=for-the-badge&logo=cloudflare&logoColor=white" alt="r.jina.ai Proxy" />
+  </a>
 </div>
 
 ---
